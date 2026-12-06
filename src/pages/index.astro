@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Section from '../components/Section.astro';
+import Cloud from '../components/Cloud.astro';
+import site from '../data/site.json';
+---
+<Layout>
+  <main>
+    <Section id="about" title="What is SkyHacks?">
+      <Cloud size="lg">
+        <p>{site.name} · {site.dates} · {site.location}</p>
+      </Cloud>
+    </Section>
+  </main>
+</Layout>

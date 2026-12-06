@@ -1,0 +1,26 @@
+---
+// build time code
+import { getImage } from 'astro:assets';
+import panel from '../assets/clouds/cloud-button-1.png';
+
+interface Props {
+  size?: 'sm' | 'md' | 'lg';
+}
+const { size = 'md' } = Astro.props;
+
+// shortcut: one panel stretched to fit for now
+const bg = await getImage({ src: panel, format: 'webp', width: 800 });
+---
+<div class:list={['cloud', `cloud--${size}`]} style={`--cloud-bg: url(${bg.src})`}>
+  <slot />
+</div>
+
+<style>
+  .cloud {
+    background: var(--cloud-bg) center / 100% 100% no-repeat;
+    color: var(--text);
+  }
+  .cloud--sm { padding: var(--space-s) var(--space-l); }
+  .cloud--md { padding: var(--space-l) 2.5rem; }
+  .cloud--lg { padding: 3rem var(--space-xl); }
+</style>

@@ -1,0 +1,32 @@
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+
+/* Make sure all elements are properly aligned */
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
+
+/* page alignment */
+body {
+  min-height: 100svh;
+  font-family: var(--font-body);
+  line-height: 1.6;
+  color: var(--text);
+  background: linear-gradient(var(--sky-top), var(--sky-mid), var(--sky-bottom));
+}
+
+
+h1, h2, h3 { font-family: var(--font-heading); line-height: 1.1; }
+
+img { display: block; max-width: 100%; height: auto; }
+
+/* stops the fixed nav from covering headings when a nav link jumps to them */
+section[id] { scroll-margin-top: calc(var(--nav-height) + var(--space-m)); }
+
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+}

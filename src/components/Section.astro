@@ -1,0 +1,27 @@
+---
+import Cloud from './Cloud.astro';
+
+interface Props {
+  id: string;
+  title: string;
+}
+const { id, title } = Astro.props;
+---
+<section id={id} class="section">
+  <div class="heading">
+    <Cloud size="sm"><h2>{title}</h2></Cloud>
+  </div>
+  <slot />
+</section>
+
+<style>
+  .section {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding: var(--space-xl) var(--space-m);
+  }
+  .heading {
+    width: fit-content;
+    margin: 0 auto var(--space-l);
+  }
+</style>

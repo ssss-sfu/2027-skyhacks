@@ -1,0 +1,29 @@
+:root {
+    /* sky */
+    --sky-top: #0370D7;
+    --sky-mid: #2995EB;
+    --sky-bottom: #48B4FB;
+  
+    /* clouds */
+    --cloud: #E9FEE5;
+    --cloud-shade: #B2F4E7;
+  
+    --text: #0B2A5B;          /* dark navy, for text on clouds */
+    --text-on-sky: #FFFFFF;   /* only on the deep blue at the top */
+    --sun: #F5C451;
+  
+    /* placeholder fonts for now... */
+    --font-heading: 'Fredoka', system-ui, sans-serif;
+    --font-body: 'Nunito', system-ui, sans-serif;
+    
+    /* spacing */
+    --space-xs: 0.25rem;
+    --space-s: 0.5rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 4rem;
+  
+    --radius: 1rem;
+    --nav-height: 4.5rem;
+    --max-width: 1100px;
+  }
