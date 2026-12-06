@@ -1,0 +1,240 @@
+---
+import { Image, getImage } from "astro:assets";
+import logo from "../assets/brand/logo.png";
+import button1 from "../assets/clouds/cloud-button-1.png";
+import button2 from "../assets/clouds/cloud-button-2.png";
+import site from "../data/site.json";
+
+// links alternate between the two button clouds so the row doesn't look stamped
+// keeps the cloud's real width:height so it never gets squashed
+// also converts to webp for smaller file size and faster load
+const cloud = async (src: ImageMetadata) =>
+  `url(${(await getImage({ src, format: "webp", width: 320 })).src}); --ratio: ${src.width} / ${src.height}`;
+// get the two button clouds in webp and their aspect ratios
+const [b1, b2] = [await cloud(button1), await cloud(button2)];
+
+const links = [
+  { href: "#about", label: "About", bg: b1 },
+  { href: "#sponsors", label: "Sponsors", bg: b2 },
+  { href: "#faq", label: "FAQ", bg: b1 },
+  { href: "#team", label: "SSSS", bg: b2 },
+];
+const home = { href: "#top", label: "Home", bg: b2 };
+---
+
+<header class="nav">
+  <!-- SkyHacks Logo/Button to top -->
+  <a href="#top" class="logo">
+    <Image src={logo} alt="SkyHacks, back to top" width={360} loading="eager" />
+  </a>
+
+  <nav aria-label="Main">
+    <ul id="nav-menu" class="links">
+      {[home, ...links].map((link, i) => (
+        <li
+          class:list={{ "phone-only": link === home }}
+          style={`--cloud-bg: ${link.bg}; --delay: ${i * -1.3}s`}
+        >
+          <a href={link.href} class="cloud-link">
+            {link.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+
+  <!-- Register button -->
+  <a href={site.cta.href} class="sun">
+    <span>{site.cta.label}</span>
+  </a>
+
+  <!-- Mobile menu toggle -->
+  <button class="menu-toggle" aria-expanded="false" aria-controls="nav-menu">
+    <span class="visually-hidden">Menu</span>
+    <span aria-hidden="true">☰</span>
+  </button>
+</header>
+
+<style>
+  .nav {
+    position: fixed;
+    inset: 0 0 auto; /* stick to the top, full width */
+    z-index: 10;
+    height: var(--nav-height);
+    display: flex;
+    align-items: center;
+    gap: var(--space-l);
+    padding-inline: var(--space-l);
+    /* fades into the sky instead of a hard bar */
+    background: linear-gradient(rgb(3 112 215 / 0.95) 40%, rgb(3 112 215 / 0));
+    pointer-events: none; /* the faded part shouldn't block clicks */
+  }
+  .nav > * {
+    pointer-events: auto;
+  }
+
+  .logo {
+    transition: scale 0.2s;
+  }
+  .logo:hover {
+    scale: 1.04;
+  }
+  .logo img {
+    width: 180px;
+    height: auto;
+    filter: drop-shadow(0 3px 6px rgb(11 42 91 / 0.25));
+  }
+
+  /* ---- floating clouds ---- */
+  .links {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    list-style: none;
+    padding: 0;
+  }
+  .links li {
+    animation: float 5s ease-in-out infinite;
+    animation-delay: var(--delay); /* out of step, so they bob separately */
+  }
+  .cloud-link {
+    display: grid;
+    place-items: center;
+    height: 3.4rem;
+    aspect-ratio: var(--ratio);
+    padding-bottom: 0.2rem; /* centres text on the white body, above the aqua shading */
+    background: var(--cloud-bg) center / 100% 100% no-repeat;
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    font-size: 1.05rem;
+    text-decoration: none;
+    filter: drop-shadow(0 4px 4px rgb(11 42 91 / 0.18));
+    transition:
+      translate 0.2s,
+      filter 0.2s;
+  }
+  .cloud-link:hover,
+  .cloud-link:focus-visible {
+    translate: 0 -3px;
+    filter: drop-shadow(0 6px 6px rgb(11 42 91 / 0.25)) brightness(1.04);
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -5px;
+    }
+  }
+
+  /* sun register button */
+  .sun {
+    flex: none;
+    margin-left: auto; /* pushes the sun to the right edge */
+  }
+
+  /* ---- phone ---- */
+  .menu-toggle {
+    display: none;
+    flex: none;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: rgb(255 255 255 / 0.15);
+    color: var(--text-on-sky);
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  .phone-only {
+    display: none;
+  }
+
+  @media (max-width: 767px) {
+    .nav {
+      gap: var(--space-m);
+      padding-inline: var(--space-m);
+    }
+    .logo img {
+      width: 130px;
+    }
+    .sun {
+      padding: var(--space-xs) var(--space-m);
+      font-size: 0.85rem;
+    }
+    .menu-toggle {
+      display: block;
+    }
+    .phone-only {
+      display: block;
+    }
+
+    /* dropdown: a column of clouds */
+    .links {
+      display: none;
+      position: absolute;
+      top: var(--nav-height);
+      right: var(--space-m);
+      flex-direction: column;
+      align-items: stretch;
+      gap: var(--space-s);
+      margin: 0;
+      padding: var(--space-m);
+      border-radius: var(--radius);
+      background: rgb(3 112 215 / 0.97);
+      box-shadow: 0 10px 30px rgb(11 42 91 / 0.35);
+    }
+    .links.open {
+      display: flex;
+    }
+    .links li {
+      animation: none;
+    }
+    .cloud-link {
+      height: 3.75rem;
+      margin-inline: auto;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .links li {
+      animation: none;
+    }
+    .logo,
+    .cloud-link {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const toggle = document.querySelector(".menu-toggle") as HTMLButtonElement;
+  const menu = document.getElementById("nav-menu") as HTMLUListElement;
+
+  // toggles menu open/closed
+  function setOpen(open: boolean) {
+    toggle.setAttribute("aria-expanded", String(open));
+    menu.classList.toggle("open", open);
+  }
+
+  // clicking the toggle button opens/closes the menu
+  toggle.addEventListener("click", () => {
+    setOpen(toggle.getAttribute("aria-expanded") !== "true");
+  });
+
+  // close after picking a link
+  menu.addEventListener("click", (e) => {
+    if ((e.target as HTMLElement).closest("a")) setOpen(false);
+  });
+
+  // Esc closes it and puts focus back on the button
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menu.classList.contains("open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>

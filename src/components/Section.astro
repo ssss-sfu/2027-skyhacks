@@ -1,5 +1,5 @@
 ---
-import Cloud from './Cloud.astro';
+import Cloud from "./Cloud.astro";
 
 interface Props {
   id: string;
@@ -7,9 +7,12 @@ interface Props {
 }
 const { id, title } = Astro.props;
 ---
+
 <section id={id} class="section">
   <div class="heading">
-    <Cloud size="sm"><h2>{title}</h2></Cloud>
+    <Cloud size="sm">
+      <h2>{title}</h2>
+    </Cloud>
   </div>
   <slot />
 </section>

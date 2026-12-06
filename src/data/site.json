@@ -1,8 +1,12 @@
 {
   "name": "SkyHacks 2027",
+  "tagline": "The Sky's the Limit",
   "dates": "Jan 30–31, 2027",
   "location": "SRYE, SFU Surrey",
-  "cta": { "label": "Stay Tuned...", "href": "TODO" }, 
+  "cta": {
+    "label": "Stay Tuned...",
+    "href": "https://discord.com/invite/whdfmJbVF7"
+  },
   "email": "ssss-exec@sfu.ca",
   "socials": {
     "discord": "https://discord.com/invite/whdfmJbVF7",

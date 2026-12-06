@@ -1,0 +1,88 @@
+---
+// Decorative clouds drifting across the sky behind everything.
+// Positions, sizes and speeds are picked at build time, so each build looks a little different.
+import { getImage } from "astro:assets";
+
+const files = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/clouds/cloud-{large,small}-*.png",
+  { eager: true },
+);
+const sources = await Promise.all(
+  Object.values(files).map((m) =>
+    getImage({ src: m.default, format: "webp", width: 600 }),
+  ),
+);
+
+const COUNT = 9;
+const rand = (min: number, max: number) => min + Math.random() * (max - min);
+
+const clouds = Array.from({ length: COUNT }, (_, i) => {
+  const depth = i / (COUNT - 1); // 0 = far away, 1 = close
+  const duration = rand(140, 200) - depth * 70; // close clouds drift faster
+  return {
+    src: sources[i % sources.length].src,
+    width: Math.round(160 + depth * 260 + rand(-30, 30)), // px on desktop
+    top: rand(-5, 85), // % of the screen height
+    opacity: (0.15 + depth * 0.2).toFixed(2), // kept faint so content clouds stand out
+    blur: ((1 - depth) * 2).toFixed(1),
+    duration: duration.toFixed(0),
+    delay: (-rand(0, duration)).toFixed(0), // negative = already partway across on load
+  };
+});
+---
+
+<div class="sky" aria-hidden="true">
+  {clouds.map((c) => (
+    <img
+      src={c.src}
+      alt=""
+      decoding="async"
+      fetchpriority="low"
+      style={`--w: ${c.width}; top: ${c.top}%; opacity: ${c.opacity}; filter: blur(${c.blur}px); animation-duration: ${c.duration}s; animation-delay: ${c.delay}s`}
+    />
+  ))}
+</div>
+
+<style>
+  .sky {
+    position: fixed;
+    inset: 0;
+    z-index: -1; /* behind all content */
+    overflow: hidden;
+    pointer-events: none;
+    --scale: 1px;
+  }
+  .sky img {
+    position: absolute;
+    left: 0;
+    width: calc(var(--w) * var(--scale));
+    height: auto;
+    animation-name: drift;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    will-change: translate;
+  }
+
+  /* start fully off the left edge, end fully off the right */
+  @keyframes drift {
+    from {
+      translate: -100% 0;
+    }
+    to {
+      translate: 100vw 0;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .sky {
+      --scale: 0.55px;
+    }
+  }
+
+  /* reduced motion: clouds stay where they are */
+  @media (prefers-reduced-motion: reduce) {
+    .sky img {
+      animation-play-state: paused;
+    }
+  }
+</style>

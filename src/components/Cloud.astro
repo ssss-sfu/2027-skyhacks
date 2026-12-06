@@ -1,26 +1,93 @@
 ---
 // build time code
-import { getImage } from 'astro:assets';
-import panel from '../assets/clouds/cloud-button-1.png';
+import { getImage } from "astro:assets";
+import puff from "../assets/clouds/cloud-button-1.png";
+import frame from "../assets/clouds/frame-wide.png";
 
 interface Props {
-  size?: 'sm' | 'md' | 'lg';
+  // sm: puffy cloud for short labels and headings
+  // md / lg: framed cloud box for paragraphs; stretches to any size
+  size?: "sm" | "md" | "lg";
 }
-const { size = 'md' } = Astro.props;
+const { size = "md" } = Astro.props;
 
-// shortcut: one panel stretched to fit for now
-const bg = await getImage({ src: panel, format: 'webp', width: 800 });
+const puffBg = await getImage({ src: puff, format: "webp", width: 800 });
+
+// 9-slice: the frame's corners stay as drawn, its edges and middle stretch to fit.
+// SLICE is how far in (in the original image's pixels) the painted border reaches.
+const SLICE = 200;
+const FRAME_WIDTH = 800;
+const frameBg = await getImage({
+  src: frame,
+  format: "webp",
+  width: FRAME_WIDTH,
+});
+const slice = Math.round((SLICE * FRAME_WIDTH) / frame.width);
+
+const style =
+  size === "sm"
+    ? `--cloud-bg: url(${puffBg.src}); --ratio: ${puff.width} / ${puff.height}`
+    : `--frame-bg: url(${frameBg.src}); --slice: ${slice}`;
 ---
-<div class:list={['cloud', `cloud--${size}`]} style={`--cloud-bg: url(${bg.src})`}>
+
+<div class:list={["cloud", `cloud--${size}`]} style={style}>
   <slot />
 </div>
 
 <style>
   .cloud {
-    background: var(--cloud-bg) center / 100% 100% no-repeat;
     color: var(--text);
   }
-  .cloud--sm { padding: var(--space-s) var(--space-l); }
-  .cloud--md { padding: var(--space-l) 2.5rem; }
-  .cloud--lg { padding: 3rem var(--space-xl); }
+
+  /* puffy cloud: keeps its own shape, can grow taller but never flatter */
+  .cloud--sm {
+    display: grid;
+    place-items: center;
+    aspect-ratio: var(--ratio);
+    padding: 0.5rem 2.5rem;
+    text-align: center;
+    background: var(--cloud-bg) center / 100% 100% no-repeat;
+  }
+
+  /* framed cloud box */
+  .cloud--md,
+  .cloud--lg {
+    border-style: solid;
+    border-color: transparent;
+    border-image-source: var(--frame-bg);
+    border-image-slice: var(
+      --slice
+    ); /* no "fill": stretching the middle leaves seam lines */
+    border-image-repeat: stretch;
+    position: relative;
+    isolation: isolate;
+  }
+  /* the middle: plain aqua, tucked slightly under the frame so no seam shows */
+  .cloud--md::before,
+  .cloud--lg::before {
+    content: "";
+    position: absolute;
+    inset: -4px;
+    z-index: -1;
+    background: var(--cloud-shade);
+  }
+  .cloud--md {
+    border-width: 2.25rem;
+    padding: 0.25rem 0.75rem;
+  }
+  .cloud--lg {
+    border-width: 3rem;
+    padding: 1rem 1.5rem;
+  }
+
+  @media (max-width: 767px) {
+    .cloud--md {
+      border-width: 1.75rem;
+      padding: 0;
+    }
+    .cloud--lg {
+      border-width: 2.25rem;
+      padding: 0.25rem 0.5rem;
+    }
+  }
 </style>

@@ -1,0 +1,120 @@
+---
+import { Image } from "astro:assets";
+import logo from "../assets/brand/logo.png";
+import bigCloud from "../assets/clouds/cloud-large-1.png";
+import site from "../data/site.json";
+---
+
+<section class="hero" id="top">
+  <!-- logo + details sit together on one big cloud -->
+  <div class="hero-card">
+    <Image
+      src={bigCloud}
+      alt=""
+      class="hero-cloud"
+      width={1600}
+      loading="eager"
+    />
+    <h1>
+      <Image
+        src={logo}
+        alt={site.name}
+        width={1400}
+        loading="eager"
+        fetchpriority="high"
+      />
+    </h1>
+    <p class="tagline">{site.tagline}</p>
+    <p class="when">
+      {site.dates} · {site.location}
+    </p>
+  </div>
+
+  <a href={site.cta.href} class="sun sun--big">
+    {site.cta.label}
+  </a>
+
+  <a href="#about" class="scroll-hint" aria-label="Scroll to About">
+    ↓
+  </a>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh; /* fills the first screen */
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-l);
+    padding: var(--nav-height) var(--space-m) var(--space-xl);
+    overflow: clip; /* the big cloud can spill past the screen edges */
+    text-align: center;
+  }
+
+  .hero-card {
+    position: relative;
+    isolation: isolate; /* keeps the cloud's z-index inside this box */
+    display: grid;
+    justify-items: center;
+    gap: var(--space-xs);
+    padding: var(--space-xl) var(--space-l);
+  }
+  .hero-cloud {
+    position: absolute;
+    z-index: -1;
+    top: 50%;
+    left: 50%;
+    translate: -50% -50%;
+    width: 150%;
+    max-width: none;
+    pointer-events: none;
+  }
+
+  h1 img {
+    width: min(720px, 80vw);
+    filter: drop-shadow(0 6px 10px rgb(11 42 91 / 0.25));
+  }
+  .tagline {
+    margin-top: var(--space-s);
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 700;
+  }
+  .when {
+    font-weight: 700;
+  }
+
+  .sun--big {
+    padding: 0.75rem 2rem;
+    font-size: 1.25rem;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: var(--space-l);
+    left: 50%;
+    translate: -50% 0;
+    color: var(--text-on-sky);
+    font-size: 2rem;
+    text-decoration: none;
+    animation: bob 2s ease-in-out infinite;
+  }
+  @keyframes bob {
+    50% {
+      translate: -50% 6px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .hero-cloud {
+      width: 210%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-hint {
+      animation: none;
+    }
+  }
+</style>

@@ -1,10 +1,20 @@
-*, *::before, *::after { box-sizing: border-box; }
-* { margin: 0; }
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
 
 /* Make sure all elements are properly aligned */
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 /* page alignment */
@@ -13,20 +23,63 @@ body {
   font-family: var(--font-body);
   line-height: 1.6;
   color: var(--text);
-  background: linear-gradient(var(--sky-top), var(--sky-mid), var(--sky-bottom));
+  background: linear-gradient(
+    var(--sky-top),
+    var(--sky-mid),
+    var(--sky-bottom)
+  );
 }
 
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.1;
+}
 
-h1, h2, h3 { font-family: var(--font-heading); line-height: 1.1; }
-
-img { display: block; max-width: 100%; height: auto; }
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
 
 /* stops the fixed nav from covering headings when a nav link jumps to them */
-section[id] { scroll-margin-top: calc(var(--nav-height) + var(--space-m)); }
+section[id] {
+  scroll-margin-top: calc(var(--nav-height) + var(--space-m));
+}
 
-:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+:focus-visible {
+  outline: 3px solid var(--sun);
+  outline-offset: 3px;
+}
 
 .visually-hidden {
-  position: absolute; width: 1px; height: 1px;
-  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* the gold "sun" call-to-action button, used in the nav and the hero */
+.sun {
+  display: inline-block;
+  padding: var(--space-s) 1.25rem;
+  border-radius: 999px;
+  background: var(--sun);
+  color: var(--text);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow:
+    0 0 0 4px rgb(245 196 81 / 0.4),
+    0 0 24px rgb(245 196 81 / 0.8);
+  transition: scale 0.2s;
+}
+.sun:hover { scale: 1.05; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sun { transition: none; }
 }
