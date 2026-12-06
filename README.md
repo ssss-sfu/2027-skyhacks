@@ -1,7 +1,9 @@
 # SkyHacks 2027
 
 WIP Website for SkyHacks 2027 (SystemsHacks) run by the Software Systems Student Society (SSSS).
+
 Date: Jan 30–31, 2027
+
 Location: SFU Surrey
 
 Built with [Astro](https://astro.build). Deploys to GitHub Pages at [systemshacks.com](https://systemshacks.com).
