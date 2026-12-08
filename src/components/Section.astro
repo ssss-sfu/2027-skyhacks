@@ -3,17 +3,19 @@ import Cloud from "./Cloud.astro";
 
 interface Props {
   id: string;
-  title: string;
+  title?: string; // plain white words before the cloud
+  cloud?: string; // the word that sits on a cloud
+  kicker?: string; // small lead-in line above the heading
 }
-const { id, title } = Astro.props;
+const { id, title, cloud, kicker } = Astro.props;
 ---
 
 <section id={id} class="section">
-  <div class="heading">
-    <Cloud size="sm">
-      <h2>{title}</h2>
-    </Cloud>
-  </div>
+  {kicker && <p class="kicker">{kicker}</p>}
+  <h2 class="sky-heading">
+    {title}
+    {cloud && <Cloud size="sm" as="span">{cloud}</Cloud>}
+  </h2>
   <slot />
 </section>
 
@@ -23,8 +25,18 @@ const { id, title } = Astro.props;
     margin-inline: auto;
     padding: var(--space-xl) var(--space-m);
   }
-  .heading {
-    width: fit-content;
-    margin: 0 auto var(--space-l);
+  .kicker {
+    margin-top: calc(var(--space-l) * -1); /* sits a bit closer to the section above */
+    margin-bottom: calc(var(--space-xl) + var(--space-m));
+    text-align: center;
+    color: var(--text-on-sky);
+    font-family: var(--font-heading);
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    font-weight: 600;
+    text-shadow: 0 2px 8px rgb(11 42 91 / 0.35); /* same contrast help as the About text */
+  }
+  h2 {
+    margin-bottom: var(--space-l);
+    text-align: center;
   }
 </style>

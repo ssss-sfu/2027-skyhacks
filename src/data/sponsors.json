@@ -1,0 +1,18 @@
+[
+  {"name": "BC Tech Association", "logo": "bc-tech-association.svg", "url": "https://wearebctech.com", "tier": "sponsor"},
+  {"name": "CodeCrafters", "logo": "codecrafters.svg", "url": "https://codecrafters.io", "tier": "sponsor"},
+  {"name": "Lovable", "logo": "lovable.svg", "url": "https://lovable.dev", "tier": "sponsor"},
+  {"name": "Rain or Shine Ice Cream", "logo": "rain-or-shine.png", "url": "https://www.rainorshineicecream.com", "tier": "sponsor"},
+  {"name": "Red Bull", "logo": "redbull.svg", "url": "https://www.redbull.com", "tier": "sponsor"},
+  {"name": "Steve's Poké Bar", "logo": "steves-poke-bar.png", "url": "https://www.stevespokebar.ca", "tier": "sponsor"},
+  {"name": "CSSS", "logo": "csss.svg", "url": "https://sfucsss.org/", "tier": "collab"},
+  {"name": "MSESS", "logo": "msess.png", "url": "https://www.msess.ca/", "tier": "collab"},
+  {"name": "SEESS", "logo": "seess.png", "url": "https://seess.ca/", "tier": "collab"},
+  {"name": "SFU Surge", "logo": "surge.png", "url": "https://www.sfusurge.com", "tier": "collab"},
+  {"name": "SFU DNS", "logo": "dns.jpg", "url": "https://www.instagram.com/sfu_dns/", "tier": "collab"},
+  {"name": "SFU WiCS", "logo": "wics.png", "url": "https://sfuwics.com", "tier": "collab"},
+  {"name": "SFU Team Phantom", "logo": "team-phantom.png", "url": "https://www.sfuformulasae.ca/", "tier": "collab"},
+  {"name": "SFU Enactus", "logo": "enactus.svg", "url": "https://www.enactussfu.ca", "tier": "collab"},
+  {"name": "SFU Faculty of Applied Sciences", "logo": "fas.png", "url": "https://www.sfu.ca/fas.html", "tier": "collab"},
+  {"name": "SFSS", "logo": "sfss.png", "url": "https://sfss.ca", "tier": "collab"}
+]

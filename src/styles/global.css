@@ -83,3 +83,21 @@ section[id] {
 @media (prefers-reduced-motion: reduce) {
   .sun { transition: none; }
 }
+
+/* big white section heading on the sky, with one word on a cloud ("What is ☁SkyHacks☁?") */
+.sky-heading {
+  font-size: clamp(2.25rem, 6vw, 4.5rem);
+  font-weight: 700;
+  color: var(--text-on-sky);
+  text-shadow: 0 2px 8px rgb(11 42 91 / 0.35);
+}
+.sky-heading .nowrap {
+  white-space: nowrap; /* keeps the cloud and the punctuation after it together */
+}
+.sky-heading .cloud.cloud--sm { /* beats the Cloud component's own display: grid */
+  display: inline-grid;
+  vertical-align: middle;
+  padding: 0.15em 0.6em 0.25em;
+  color: var(--text);
+  text-shadow: none;
+}

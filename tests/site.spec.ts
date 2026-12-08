@@ -1,5 +1,6 @@
 import { test, expect } from '@playwright/test';
 import site from '../src/data/site.json' with { type: 'json' };
+import sponsors from '../src/data/sponsors.json' with { type: 'json' };
 
 // the nav clouds float forever, so Playwright would wait for them to "settle" before clicking;
 // reduced motion stops them (the site's own reduced-motion styles), like a user who prefers it
@@ -103,4 +104,20 @@ test('hero shows the date, place and call to action', async ({ page }) => {
 test('every image has alt text', async ({ page }) => {
   // decorative images use alt="" on purpose; a missing alt is the bug
   await expect(page.locator('img:not([alt])')).toHaveCount(0);
+});
+
+test('every sponsor links to their site, named by its logo', async ({ page }) => {
+  const section = page.locator('#sponsors');
+  for (const sponsor of sponsors.filter((s) => s.url)) {
+    await expect(section.getByRole('link', { name: sponsor.name, exact: true })).toHaveAttribute('href', sponsor.url);
+  }
+  await expect(section.getByRole('link', { name: /Sponsor us/ })).toHaveAttribute('href', `mailto:${site.sponsorEmail}`);
+});
+
+test('every sponsor logo file in the data actually shows up', async ({ page }) => {
+  // a typo in a logo filename silently falls back to the name, so check for the image itself
+  const section = page.locator('#sponsors');
+  for (const sponsor of sponsors.filter((s) => s.logo)) {
+    await expect(section.getByRole('img', { name: sponsor.name, exact: true }), sponsor.logo).toHaveCount(1);
+  }
 });

@@ -4,7 +4,7 @@ import site from "../data/site.json";
 ---
 
 <section id="about" class="about">
-  <h2>
+  <h2 class="sky-heading">
     What is{" "}
     <span class="nowrap">
       <Cloud size="sm" as="span">
@@ -24,7 +24,10 @@ import site from "../data/site.json";
           <div class="stat" style={`--delay: ${(i * 2 + j) * -1.7}s`}>
             <Cloud size="sm">
               <span>
-                <strong class:list={{ long: stat.value.length > 4 }}>{stat.value}</strong> {stat.label}
+                <strong class:list={{ long: stat.value.length > 4 }}>
+                  {stat.value}
+                </strong>{" "}
+                {stat.label}
               </span>
             </Cloud>
           </div>
@@ -47,20 +50,7 @@ import site from "../data/site.json";
   }
 
   h2 {
-    font-size: clamp(2.25rem, 6vw, 4.5rem);
-    font-weight: 700;
     margin-bottom: calc(var(--space-l) * -1); /* sits closer to the first row */
-  }
-  .nowrap {
-    white-space: nowrap;
-  }
-  /* the cloud around "SkyHacks" */
-  h2 :global(.cloud) {
-    display: inline-grid;
-    vertical-align: middle;
-    padding: 0.15em 0.6em 0.25em;
-    color: var(--text);
-    text-shadow: none;
   }
 
   /* paragraph on one side, stat clouds on the other */
@@ -156,7 +146,10 @@ import site from "../data/site.json";
       display: grid;
       width: 100%;
       margin-top: 0;
-      grid-template-columns: repeat(2, minmax(0, 1fr)); /* two equal columns that never overflow */
+      grid-template-columns: repeat(
+        2,
+        minmax(0, 1fr)
+      ); /* two equal columns that never overflow */
       gap: var(--space-s);
     }
     .stat + .stat {

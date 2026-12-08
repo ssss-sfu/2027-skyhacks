@@ -13,7 +13,10 @@ import site from "../data/site.json";
       alt=""
       class="hero-cloud"
       width={1600}
+      widths={[800, 1200, 1600]}
+      sizes="(max-width: 767px) 190vw, 1200px"
       loading="eager"
+      fetchpriority="high"
     />
     <h1>
       <Image
@@ -87,7 +90,7 @@ import site from "../data/site.json";
   }
 
   .presents {
-    max-width: 50ch; 
+    max-width: 50ch;
   }
 
   .sun--big {

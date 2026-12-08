@@ -9,7 +9,7 @@ const files = import.meta.glob<{ default: ImageMetadata }>(
 );
 const sources = await Promise.all(
   Object.values(files).map((m) =>
-    getImage({ src: m.default, format: "webp", width: 600 }),
+    getImage({ src: m.default, format: "webp", width: 450 }) // shown at most ~420px wide, faint and blurred,
   ),
 );
 

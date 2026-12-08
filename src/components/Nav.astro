@@ -31,7 +31,9 @@ const home = { href: "#top", label: "Home", bg: b2 };
   <nav aria-label="Main">
     <ul id="nav-menu" class="links">
       <li class="phone-only menu-cta">
-        <a href={site.cta.href} class="sun">{site.cta.label}</a>
+        <a href={site.cta.href} class="sun">
+          {site.cta.label}
+        </a>
       </li>
       {[home, ...links].map((link, i) => (
         <li
@@ -54,8 +56,13 @@ const home = { href: "#top", label: "Home", bg: b2 };
   <!-- Mobile menu toggle -->
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav-menu">
     <span class="visually-hidden">Menu</span>
-    <span aria-hidden="true" class="icon-open">☰</span>
-    <span aria-hidden="true" class="icon-close">✕</span>
+    <!-- drawn icons (not ☰/✕ text) so they sit dead-centre; round caps match the bubbly font -->
+    <svg aria-hidden="true" class="icon-open" viewBox="0 0 24 24">
+      <path d="M5 7h14M5 12h14M5 17h14" />
+    </svg>
+    <svg aria-hidden="true" class="icon-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6L6 18" />
+    </svg>
   </button>
 </header>
 
@@ -150,8 +157,15 @@ const home = { href: "#top", label: "Home", bg: b2 };
     border-radius: 50%;
     background: rgb(255 255 255 / 0.15);
     color: var(--text-on-sky);
-    font-size: 1.5rem;
     cursor: pointer;
+  }
+  .menu-toggle svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3;
+    stroke-linecap: round;
   }
   .phone-only {
     display: none;
@@ -170,7 +184,8 @@ const home = { href: "#top", label: "Home", bg: b2 };
       font-size: 0.85rem;
     }
     .menu-toggle {
-      display: block;
+      display: grid;
+      place-items: center;
     }
     .phone-only {
       display: block;
@@ -218,7 +233,7 @@ const home = { href: "#top", label: "Home", bg: b2 };
       display: none;
     }
     .menu-toggle[aria-expanded="true"] .icon-close {
-      display: inline;
+      display: block;
     }
     /* stop the page scrolling underneath while the menu is open */
     :global(html:has(.links.open)) {
@@ -227,7 +242,10 @@ const home = { href: "#top", label: "Home", bg: b2 };
   }
 
   @keyframes pop-in {
-    from { opacity: 0; translate: 0 12px; }
+    from {
+      opacity: 0;
+      translate: 0 12px;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

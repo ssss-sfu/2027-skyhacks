@@ -1,0 +1,166 @@
+---
+import { Image } from "astro:assets";
+import Section from "./Section.astro";
+import Cloud from "./Cloud.astro";
+import sponsors from "../data/sponsors.json";
+import site from "../data/site.json";
+
+// every logo in src/assets/sponsors, looked up by file name from sponsors.json
+const logos = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/sponsors/*.{png,jpg,jpeg,webp,svg}",
+  { eager: true },
+);
+const logoFor = (file: string) => logos[`../assets/sponsors/${file}`]?.default;
+
+// "sponsor" = main sponsors, "collab" = SFU clubs helping with prize tracks/workshops.
+// A group with nobody in it is skipped.
+const groups = [
+  { tier: "sponsor", heading: "" },
+  { tier: "collab", heading: "In collaboration with" },
+];
+---
+
+<Section
+  id="sponsors"
+  kicker="Who makes all of this possible?"
+  title="Thanks to our"
+  cloud="Sponsors:"
+>
+  {groups.map(({ tier, heading }) => {
+    const list = sponsors.filter((s) => s.tier === tier);
+    return (
+      list.length > 0 && (
+        <Fragment>
+          {heading && <h3>{heading}</h3>}
+          <ul class={`tier tier--${tier}`}>
+            {list.map((sponsor, i) => {
+              const logo = logoFor(sponsor.logo);
+              // no website yet: a plain cloud instead of a link to nowhere
+              const Tag = sponsor.url ? "a" : "span";
+              const link = sponsor.url
+                ? { href: sponsor.url, target: "_blank", rel: "noopener" }
+                : {};
+              return (
+                <li style={`--delay: ${i * -1.3}s`}>
+                  <Tag {...link} class="sponsor">
+                    <Cloud size="sm" as="span">
+                      {logo ? (
+                        <Image src={logo} alt={sponsor.name} width={400} />
+                      ) : (
+                        // no logo file yet: show the name instead
+                        <span class="name">{sponsor.name}</span>
+                      )}
+                    </Cloud>
+                  </Tag>
+                </li>
+              );
+            })}
+          </ul>
+        </Fragment>
+      )
+    );
+  })}
+
+  <p class="ask">
+    Want to help SkyHacks take off?{" "}
+    <a href={`mailto:${site.sponsorEmail}`}>Sponsor us!</a>
+  </p>
+</Section>
+
+<style>
+  .tier {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-m) var(--space-l);
+    list-style: none;
+    padding: 0;
+    margin-bottom: var(--space-l);
+  }
+  /* all main sponsors share one size; club collaborators are a bit smaller */
+  .tier--sponsor {
+    --w: 20rem;
+  }
+  .tier--collab {
+    --w: 14rem;
+  }
+
+  h3 {
+    margin: var(--space-l) 0 var(--space-l);
+    text-align: center;
+    color: var(--text-on-sky);
+    font-size: clamp(1.5rem, 3vw, 2rem);
+    text-shadow: 0 2px 8px rgb(11 42 91 / 0.35);
+  }
+
+  .tier li {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+  .sponsor {
+    display: block;
+    text-decoration: none;
+    transition: scale 0.2s;
+  }
+  a.sponsor:hover,
+  a.sponsor:focus-visible {
+    scale: 1.05;
+  }
+  .sponsor :global(.cloud) {
+    width: var(--w);
+    max-width: 85vw;
+    filter: drop-shadow(0 4px 4px rgb(11 42 91 / 0.18));
+  }
+  /* logos keep their shape and stay inside the cloud's white middle */
+  .sponsor img {
+    width: calc(var(--w) * 0.7);
+    height: auto;
+    max-height: calc(var(--w) * 0.26);
+    object-fit: contain;
+  }
+  .name {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    font-size: calc(var(--w) * 0.08);
+  }
+
+  .ask {
+    text-align: center;
+    color: var(--text-on-sky);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgb(11 42 91 / 0.35);
+  }
+  .ask a {
+    color: var(--sun);
+  }
+
+  /* phones: two clouds per row, spreading into the section's side padding */
+  @media (max-width: 767px) {
+    .tier {
+      gap: var(--space-s);
+      margin-inline: calc(var(--space-m) * -1);
+    }
+    .tier--sponsor {
+      --w: calc((100vw - 1rem) / 2);
+    }
+    .tier--collab {
+      --w: calc((100vw - 2rem) / 2);
+    }
+  }
+
+  @keyframes float {
+    50% {
+      translate: 0 -6px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .tier li {
+      animation: none;
+    }
+    .sponsor {
+      transition: none;
+    }
+  }
+</style>
