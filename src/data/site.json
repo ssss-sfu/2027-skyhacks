@@ -3,6 +3,17 @@
   "tagline": "The Sky's the Limit",
   "dates": "Jan 30–31, 2027",
   "location": "SRYE, SFU Surrey",
+  "presents": "The SFU Software Systems Student Society presents our 11th annual hackathon!",
+  "about": [
+    "Skyhacks is this year's edition of SystemsHacks. Running since 2017, its a 24-hour, beginner-friendly hackathon at SFU's Surrey campus, built for new hackers to team up, learn something new, and meet other people who love building things.",
+    "This year's theme is The Sky's the Limit! Dream big, aim high, and built the project you've always wanted to make! Whether it's your first app or the wildest idea you've ever had! No experience needed, our mentors will help you take off!"
+  ],
+  "stats":[
+    { "value": "24", "label": "hours" },
+    { "value": "150+", "label": "participants" },
+    { "value": "Jan 30-31", "label": "" },
+    { "value": "The Only", "label": " hackathon at SFU Surrey" }
+  ],
   "cta": {
     "label": "Stay Tuned...",
     "href": "https://discord.com/invite/whdfmJbVF7"

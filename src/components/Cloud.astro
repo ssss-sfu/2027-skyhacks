@@ -8,8 +8,10 @@ interface Props {
   // sm: puffy cloud for short labels and headings
   // md / lg: framed cloud box for paragraphs; stretches to any size
   size?: "sm" | "md" | "lg";
+  // "span" lets a cloud sit inside a heading or a sentence
+  as?: "div" | "span";
 }
-const { size = "md" } = Astro.props;
+const { size = "md", as: Tag = "div" } = Astro.props;
 
 const puffBg = await getImage({ src: puff, format: "webp", width: 800 });
 
@@ -30,9 +32,9 @@ const style =
     : `--frame-bg: url(${frameBg.src}); --slice: ${slice}`;
 ---
 
-<div class:list={["cloud", `cloud--${size}`]} style={style}>
+<Tag class:list={["cloud", `cloud--${size}`]} style={style}>
   <slot />
-</div>
+</Tag>
 
 <style>
   .cloud {

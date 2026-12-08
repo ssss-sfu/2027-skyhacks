@@ -188,6 +188,7 @@ const home = { href: "#top", label: "Home", bg: b2 };
       gap: var(--space-m);
       margin: 0;
       padding: var(--nav-height) var(--space-m) var(--space-l);
+      overflow-y: auto; /* very short screens can still reach every link */
       background: linear-gradient(var(--sky-top), var(--sky-bottom));
     }
     .links.open {
@@ -204,11 +205,11 @@ const home = { href: "#top", label: "Home", bg: b2 };
       padding: 0.75rem 2rem;
       font-size: 1.25rem;
     }
+    /* sized by screen height */
     .cloud-link {
-      height: 4.5rem;
-      font-size: 1.3rem;
+      height: clamp(4rem, 12svh, 7.5rem);
+      font-size: clamp(1.3rem, 3svh, 1.8rem);
     }
-    /* the bar's sun would duplicate the one in the menu */
     .nav:has(.links.open) .sun--bar {
       visibility: hidden;
     }

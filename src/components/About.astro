@@ -1,0 +1,177 @@
+---
+import Cloud from "./Cloud.astro";
+import site from "../data/site.json";
+---
+
+<section id="about" class="about">
+  <h2>
+    What is{" "}
+    <span class="nowrap">
+      <Cloud size="sm" as="span">
+        SkyHacks
+      </Cloud>
+      ?
+    </span>
+  </h2>
+
+  <!-- each paragraph gets a small stat cloud beside it; the rows zig-zag left and right -->
+  {site.about.map((paragraph, i) => (
+    <div class="row">
+      <p>{paragraph}</p>
+      <!-- two stats per paragraph: 0-1 beside the first, 2-3 beside the second -->
+      <div class="stats">
+        {site.stats.slice(i * 2, i * 2 + 2).map((stat, j) => (
+          <div class="stat" style={`--delay: ${(i * 2 + j) * -1.7}s`}>
+            <Cloud size="sm">
+              <span>
+                <strong class:list={{ long: stat.value.length > 4 }}>{stat.value}</strong> {stat.label}
+              </span>
+            </Cloud>
+          </div>
+        ))}
+      </div>
+    </div>
+  ))}
+</section>
+
+<style>
+  .about {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding: var(--space-xl) var(--space-m);
+    display: grid;
+    gap: var(--space-xl);
+    color: var(--text-on-sky);
+    /* keeps white text readable on the lighter blue */
+    text-shadow: 0 2px 8px rgb(11 42 91 / 0.35);
+  }
+
+  h2 {
+    font-size: clamp(2.25rem, 6vw, 4.5rem);
+    font-weight: 700;
+    margin-bottom: calc(var(--space-l) * -1); /* sits closer to the first row */
+  }
+  .nowrap {
+    white-space: nowrap;
+  }
+  /* the cloud around "SkyHacks" */
+  h2 :global(.cloud) {
+    display: inline-grid;
+    vertical-align: middle;
+    padding: 0.15em 0.6em 0.25em;
+    color: var(--text);
+    text-shadow: none;
+  }
+
+  /* paragraph on one side, stat clouds on the other */
+  .row {
+    display: flex;
+    align-items: center; /* paragraph and cloud pair share the same middle */
+    gap: var(--space-xl);
+  }
+  .row:nth-of-type(even) {
+    flex-direction: row-reverse; /* flips to the other side of the screen */
+  }
+  .row p {
+    flex: 1; /* takes all the room the clouds leave */
+    max-width: 38rem;
+    text-align: center;
+    text-wrap: balance; /* evens out line lengths, so no single word hangs on the last line */
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .stats {
+    flex: none;
+    display: flex;
+    align-items: flex-start;
+  }
+  .stat {
+    rotate: 4deg;
+    animation: float 6s ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+  .row:nth-of-type(even) .stat {
+    rotate: -4deg;
+  }
+  /* the second cloud sits beside the first and drops down, making a diagonal */
+  .stat + .stat {
+    margin-top: var(--space-xl);
+    margin-left: var(--space-m); /* a little breathing room between the pair */
+    rotate: -6deg;
+  }
+  /* first row flips the diagonal: the first cloud drops, the second rises */
+  @media (min-width: 768px) {
+    .row:nth-of-type(odd) .stat:first-child {
+      margin-top: var(--space-xl);
+    }
+    .row:nth-of-type(odd) .stat + .stat {
+      margin-top: 0;
+    }
+  }
+  .row:nth-of-type(even) .stat + .stat {
+    rotate: 6deg;
+  }
+  .stat :global(.cloud) {
+    width: 15rem;
+    padding-inline: 1.5rem;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    text-shadow: none;
+  }
+  .stat strong {
+    display: block; /* number on top, label underneath */
+    font-size: 2em;
+    line-height: 1;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  /* longer values like "Jan 30–31" shrink so they don't outshout the short numbers */
+  .stat strong.long {
+    font-size: 1.5em;
+  }
+
+  @keyframes float {
+    50% {
+      translate: 0 -6px;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .about {
+      gap: var(--space-l);
+    }
+    h2 {
+      margin-bottom: 0;
+    }
+    .row,
+    .row:nth-of-type(even) {
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-l);
+    }
+    /* each pair sits side by side under its paragraph */
+    .stats {
+      display: grid;
+      width: 100%;
+      margin-top: 0;
+      grid-template-columns: repeat(2, minmax(0, 1fr)); /* two equal columns that never overflow */
+      gap: var(--space-s);
+    }
+    .stat + .stat {
+      margin: var(--space-l) 0 0;
+    }
+    .stat :global(.cloud) {
+      width: auto;
+      padding-inline: 0.75rem;
+      font-size: 0.85rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stat {
+      animation: none;
+    }
+  }
+</style>

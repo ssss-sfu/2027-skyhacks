@@ -28,6 +28,7 @@ import site from "../data/site.json";
     <p class="when">
       {site.dates} · {site.location}
     </p>
+    <p class="presents">{site.presents}</p>
   </div>
 
   <a href={site.cta.href} class="sun sun--big">
@@ -83,6 +84,10 @@ import site from "../data/site.json";
   }
   .when {
     font-weight: 700;
+  }
+
+  .presents {
+    max-width: 50ch; 
   }
 
   .sun--big {

@@ -28,3 +28,10 @@ pnpm-debug.log*
 
 # graphify
 graphify-out/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

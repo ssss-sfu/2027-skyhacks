@@ -3,9 +3,8 @@ import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import SkyClouds from "../components/SkyClouds.astro";
 import Section from "../components/Section.astro";
-import Cloud from "../components/Cloud.astro";
-import site from "../data/site.json";
 import Hero from "../components/Hero.astro";
+import About from "../components/About.astro";
 ---
 
 <Layout>
@@ -13,21 +12,7 @@ import Hero from "../components/Hero.astro";
   <Nav />
   <main>
     <Hero />
-    <Section id="about" title="What is SkyHacks?">
-      <Cloud size="lg">
-        <p>
-          {site.name} · {site.dates} · {site.location}
-        </p>
-        <!-- temporary filler to test how the framed cloud grows with text -->
-        <p>
-          SystemsHacks is an annual hackathon hosted by the Software Systems
-          Student Society at SFU Surrey! This year, our theme is SkyHacks and we
-          are hosting another 24-hour hackathon! Build something new with a
-          team, learn from mentors, and meet people who like making things as
-          much as you do.
-        </p>
-      </Cloud>
-    </Section>
+    <About />
     <!-- placeholders for now -->
     <Section id="sponsors" title="Sponsors">
       <div style="height: 80vh"></div>
