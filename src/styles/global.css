@@ -63,6 +63,13 @@ section[id] {
   white-space: nowrap;
 }
 
+/* the gentle bob on clouds and cards (nav links, stats, sponsors, team) */
+@keyframes float {
+  50% {
+    translate: 0 -6px;
+  }
+}
+
 /* the gold "sun" call-to-action button, used in the nav and the hero */
 .sun {
   display: inline-block;
@@ -90,7 +97,7 @@ section[id] {
   font-size: clamp(2.25rem, 6vw, 4.5rem);
   font-weight: 700;
   color: var(--text-on-sky);
-  text-shadow: 0 2px 8px rgb(11 42 91 / 0.35);
+  text-shadow: var(--sky-text-shadow);
 }
 .sky-heading .nowrap {
   white-space: nowrap; /* keeps the cloud and the punctuation after it together */

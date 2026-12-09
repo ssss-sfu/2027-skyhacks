@@ -89,7 +89,7 @@ const groups = [
     text-align: center;
     color: var(--text-on-sky);
     font-size: clamp(1.5rem, 3vw, 2rem);
-    text-shadow: 0 2px 8px rgb(11 42 91 / 0.35);
+    text-shadow: var(--sky-text-shadow);
   }
 
   .tier li {
@@ -128,7 +128,7 @@ const groups = [
     color: var(--text-on-sky);
     font-size: 1.25rem;
     font-weight: 700;
-    text-shadow: 0 2px 8px rgb(11 42 91 / 0.35);
+    text-shadow: var(--sky-text-shadow);
   }
   .ask a {
     color: var(--sun);
@@ -148,11 +148,6 @@ const groups = [
     }
   }
 
-  @keyframes float {
-    50% {
-      translate: 0 -6px;
-    }
-  }
 
   @media (prefers-reduced-motion: reduce) {
     .tier li {

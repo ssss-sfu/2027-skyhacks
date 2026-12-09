@@ -131,15 +131,6 @@ const home = { href: "#top", label: "Home", bg: b2 };
     filter: drop-shadow(0 6px 6px rgb(11 42 91 / 0.25)) brightness(1.04);
   }
 
-  @keyframes float {
-    0%,
-    100% {
-      translate: 0 0;
-    }
-    50% {
-      translate: 0 -5px;
-    }
-  }
 
   /* sun register button */
   .sun--bar {
@@ -267,6 +258,7 @@ const home = { href: "#top", label: "Home", bg: b2 };
   function setOpen(open: boolean) {
     toggle.setAttribute("aria-expanded", String(open));
     menu.classList.toggle("open", open);
+    document.querySelectorAll<HTMLElement>("main, footer").forEach((el) => (el.inert = open)); // keyboard focus stays in the menu while it covers the page
   }
 
   // clicking the toggle button opens/closes the menu
