@@ -1,0 +1,218 @@
+---
+import Section from "./Section.astro";
+import Cloud from "./Cloud.astro";
+import categories from "../data/faq.json";
+---
+
+<Section id="faq" cloud="FAQ">
+  <!-- one category at a time: pick one from the tabs, or step through with the cloud arrows -->
+  <div class="tabs" role="tablist" aria-label="FAQ categories">
+    {categories.map(({ category }, i) => (
+      <button
+        type="button"
+        role="tab"
+        id={`faq-tab-${i}`}
+        aria-controls={`faq-panel-${i}`}
+        aria-selected={i === 0 ? "true" : "false"}
+        tabindex={i === 0 ? 0 : -1}
+      >
+        {category}
+      </button>
+    ))}
+  </div>
+
+  <!-- arrows sit either side of the questions on desktop, underneath on phones -->
+  <div class="carousel">
+    <button type="button" class="arrow arrow--prev" data-step="-1" aria-label="Previous FAQ category">
+      <Cloud size="sm" as="span">←</Cloud>
+    </button>
+
+  {categories.map(({ questions }, i) => (
+    <div
+      class="faq"
+      role="tabpanel"
+      id={`faq-panel-${i}`}
+      aria-labelledby={`faq-tab-${i}`}
+      hidden={i !== 0}
+    >
+      {questions.map(({ q, a }) => (
+        <Cloud size="md">
+          <!-- details/summary opens and closes with no JS, and works with the keyboard -->
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        </Cloud>
+      ))}
+    </div>
+  ))}
+
+    <button type="button" class="arrow arrow--next" data-step="1" aria-label="Next FAQ category">
+      <Cloud size="sm" as="span">→</Cloud>
+    </button>
+  </div>
+
+</Section>
+
+<style>
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-s);
+    /* (padding, not margin, on top: a top margin would merge with the heading's and add nothing) */
+    padding-top: var(--space-m);
+    margin-bottom: var(--space-l);
+  }
+  [role="tab"] {
+    padding: var(--space-xs) var(--space-m);
+    border: 2px solid var(--cloud);
+    border-radius: 999px;
+    background: rgb(255 255 255 / 0.15);
+    color: var(--text-on-sky);
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  [role="tab"][aria-selected="true"] {
+    background: var(--cloud);
+    color: var(--text);
+  }
+
+  .faq {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+    align-items: start; /* opening one question doesn't stretch its neighbour */
+  }
+  .faq[hidden] {
+    display: none; /* display: grid above would otherwise override hidden */
+  }
+
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--space-m);
+    cursor: pointer;
+    list-style: none; /* hides the default ▶ triangle */
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+    font-weight: 700;
+  }
+  summary::-webkit-details-marker {
+    display: none; /* Safari's triangle */
+  }
+  /* a + that turns into × when the question is open */
+  summary::after {
+    content: "+";
+    flex: none;
+    font-size: 1.75rem;
+    line-height: 1;
+    transition: rotate 0.2s;
+  }
+  details[open] summary::after {
+    rotate: 45deg;
+  }
+
+  details p {
+    margin-top: var(--space-s);
+    line-height: 1.5;
+  }
+
+  .carousel {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-areas: "prev panel next";
+    align-items: center; /* arrows sit level with the middle of the questions */
+    gap: var(--space-m);
+    margin-bottom: calc(var(--space-l) * -1); /* keeps the gap below the FAQ tighter */
+  }
+  .faq {
+    grid-area: panel;
+  }
+  .arrow--prev {
+    grid-area: prev;
+  }
+  .arrow--next {
+    grid-area: next;
+  }
+  .arrow {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    transition: translate 0.2s;
+  }
+  .arrow :global(.cloud) {
+    width: 6rem;
+    font-family: var(--font-heading);
+    font-size: 1.75rem;
+    font-weight: 700;
+    filter: drop-shadow(0 4px 4px rgb(11 42 91 / 0.18));
+  }
+  .arrow:hover,
+  .arrow:focus-visible {
+    translate: 0 -3px;
+  }
+
+  @media (max-width: 767px) {
+    .faq {
+      grid-template-columns: 1fr;
+    }
+    /* not enough room beside the questions on phones, so the arrows drop underneath */
+    .carousel {
+      grid-template-columns: 1fr 1fr;
+      grid-template-areas:
+        "panel panel"
+        "prev next";
+    }
+    .arrow--prev {
+      justify-self: end;
+    }
+    .arrow--next {
+      justify-self: start;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    summary::after,
+    [role="tab"],
+    .arrow {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const faq = document.getElementById("faq")!;
+  const tabs = [...faq.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const panels = [...faq.querySelectorAll<HTMLElement>('[role="tabpanel"]')];
+  let current = 0;
+
+  // shows one category; wraps around at either end
+  function show(i: number, focusTab = false) {
+    current = (i + tabs.length) % tabs.length;
+    tabs.forEach((tab, k) => {
+      tab.setAttribute("aria-selected", String(k === current));
+      tab.tabIndex = k === current ? 0 : -1;
+    });
+    panels.forEach((panel, k) => (panel.hidden = k !== current));
+    if (focusTab) tabs[current].focus();
+  }
+
+  tabs.forEach((tab, i) => tab.addEventListener("click", () => show(i)));
+
+  // ← → keys move between tabs (the standard tab-list keyboard pattern)
+  faq.querySelector('[role="tablist"]')!.addEventListener("keydown", (e) => {
+    const key = (e as KeyboardEvent).key;
+    if (key === "ArrowRight") show(current + 1, true);
+    if (key === "ArrowLeft") show(current - 1, true);
+  });
+
+  faq.querySelectorAll<HTMLButtonElement>(".arrow").forEach((arrow) =>
+    arrow.addEventListener("click", () => show(current + Number(arrow.dataset.step))),
+  );
+</script>

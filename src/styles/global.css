@@ -20,6 +20,7 @@ html {
 /* page alignment */
 body {
   min-height: 100svh;
+  overflow-x: clip; /* full-width rows (100vw) can't cause sideways scrolling */
   font-family: var(--font-body);
   line-height: 1.6;
   color: var(--text);

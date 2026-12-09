@@ -3,19 +3,21 @@ import Cloud from "./Cloud.astro";
 
 interface Props {
   id: string;
-  title?: string; // plain white words before the cloud
-  cloud?: string; // the word that sits on a cloud
-  kicker?: string; // small lead-in line above the heading
+  title?: string; // smaller white words that sit above the cloud
+  cloud?: string; // the main word, centred on a cloud
 }
-const { id, title, cloud, kicker } = Astro.props;
+const { id, title, cloud } = Astro.props;
 ---
 
 <section id={id} class="section">
-  {kicker && <p class="kicker">{kicker}</p>}
-  <h2 class="sky-heading">
-    {title}
-    {cloud && <Cloud size="sm" as="span">{cloud}</Cloud>}
-  </h2>
+  <!-- no title or cloud: the section draws its own heading -->
+  {(title || cloud) && (
+    <h2 class="sky-heading">
+      <!-- the trailing space keeps "Meet the Team" reading as separate words for screen readers -->
+      {title && <span class="lead">{title} </span>}
+      {cloud && <Cloud size="sm" as="span">{cloud}</Cloud>}
+    </h2>
+  )}
   <slot />
 </section>
 
@@ -25,18 +27,15 @@ const { id, title, cloud, kicker } = Astro.props;
     margin-inline: auto;
     padding: var(--space-xl) var(--space-m);
   }
-  .kicker {
-    margin-top: calc(var(--space-l) * -1); /* sits a bit closer to the section above */
-    margin-bottom: calc(var(--space-xl) + var(--space-m));
-    text-align: center;
-    color: var(--text-on-sky);
-    font-family: var(--font-heading);
-    font-size: clamp(1.1rem, 2vw, 1.4rem);
-    font-weight: 600;
-    text-shadow: 0 2px 8px rgb(11 42 91 / 0.35); /* same contrast help as the About text */
-  }
+  /* the small words float above, the cloud word sits centred underneath */
   h2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
     margin-bottom: var(--space-l);
     text-align: center;
+  }
+  .lead {
+    font-size: 0.55em;
   }
 </style>

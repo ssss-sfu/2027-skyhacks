@@ -1,0 +1,43 @@
+---
+import Section from "./Section.astro";
+import Cloud from "./Cloud.astro";
+import site from "../data/site.json";
+---
+
+<Section id="workshops" cloud="Workshops">
+  <p class="blurb">{site.workshops.blurb}</p>
+
+  <!-- placeholder until the workshop list exists (see Phase 5 in the plan) -->
+  <div class="soon">
+    <Cloud size="md">
+      <p>{site.workshops.comingSoon}</p>
+    </Cloud>
+  </div>
+</Section>
+
+<style>
+  /* same look as the About paragraphs: big white text on the sky */
+  .blurb {
+    max-width: 38rem;
+    margin-inline: auto;
+    text-align: center;
+    text-wrap: balance;
+    color: var(--text-on-sky);
+    font-size: clamp(1.3rem, 2vw, 1.55rem);
+    font-weight: 700;
+    line-height: 1.5;
+    text-shadow: 0 2px 8px rgb(11 42 91 / 0.35);
+  }
+
+  /* centres the framed cloud under the blurb */
+  .soon {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-l);
+  }
+  .soon p {
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 3vw, 1.75rem);
+    font-weight: 700;
+  }
+</style>

@@ -1,0 +1,277 @@
+---
+import { Image, getImage } from "astro:assets";
+import Section from "./Section.astro";
+import Cloud from "./Cloud.astro";
+import team from "../data/team.json";
+import frame from "../assets/clouds/frame-square.png";
+
+// every photo in src/assets/team, looked up by file name (same trick as the sponsor logos)
+const photos = import.meta.glob<{ default: ImageMetadata }>(
+  "../assets/team/*.{png,jpg,jpeg,webp}",
+  { eager: true },
+);
+const photoFor = (file: string) =>
+  file ? photos[`../assets/team/${file}`]?.default : undefined;
+
+const cardBg = await getImage({ src: frame, format: "webp", width: 600 });
+
+// "Jane Doe" → "JD", shown until someone has a headshot
+const initials = (name: string) =>
+  name.split(" ").map((word) => word[0]).join("").slice(0, 2);
+---
+
+<Section id="team" title="Meet the" cloud="Team">
+  <!-- the list is drawn twice so the scroll can loop seamlessly; the copy is hidden from screen readers and Tab -->
+  <div class="marquee" style={`--card-bg: url(${cardBg.src})`}>
+    <ul class="track">
+      {[...team, ...team].map((member, i) => {
+        const copy = i >= team.length;
+        const photo = photoFor(member.photo);
+        // the whole card is the LinkedIn link when the person has one
+        const Tag = member.linkedin ? "a" : "div";
+        const link = member.linkedin
+          ? {
+              href: member.linkedin,
+              target: "_blank",
+              rel: "noopener",
+              "aria-label": `${member.name} on LinkedIn`,
+              tabindex: copy ? -1 : undefined,
+            }
+          : {};
+        return (
+          <li aria-hidden={copy ? "true" : undefined} style={`--delay: ${(i % 5) * -1.2}s`}>
+            <Tag {...link} class="card" draggable="false">
+              <span class="avatar">
+                {photo ? (
+                  <Image src={photo} alt="" width={300} class="photo" draggable="false" />
+                ) : (
+                  <span class="photo initials" aria-hidden="true">
+                    {initials(member.name)}
+                  </span>
+                )}
+                <!-- a little tag on the photo that pops up on hover, keeping the card small -->
+                {member.team && <span class="team">{member.team}</span>}
+              </span>
+              <h3>{member.name}</h3>
+            </Tag>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  /* full screen width, breaking out of the section's padding */
+  /* a real scrolling row, so trackpads, touch and dragging all work; JS nudges it along */
+  .marquee {
+    width: 100vw;
+    margin-inline: calc(50% - 50vw);
+    overflow-x: auto;
+    padding-block: var(--space-m);
+    scrollbar-width: none; /* the row moves on its own, so the scrollbar is just clutter */
+    cursor: grab;
+    user-select: none; /* dragging shouldn't highlight the names */
+  }
+  .marquee::-webkit-scrollbar {
+    display: none;
+  }
+  .marquee.dragging {
+    cursor: grabbing;
+  }
+  .track {
+    display: flex;
+    gap: var(--space-m);
+    width: max-content;
+    /* the right padding matches the gap, so scrolling exactly half the width lines the copy up with the start */
+    padding: 0 var(--space-m) 0 0;
+    list-style: none;
+  }
+
+  /* each card bobs gently, out of step with its neighbours */
+  .track li {
+    animation: float 6s ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+  @keyframes float {
+    50% {
+      translate: 0 -6px;
+    }
+  }
+
+  .card {
+    flex: none;
+    width: 15rem;
+    height: 14rem;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: var(--space-xs);
+    padding: 1.5rem;
+    text-align: center;
+    color: var(--text);
+    background: var(--card-bg) center / 100% 100% no-repeat;
+    text-decoration: none;
+    transition: translate 0.2s;
+  }
+  a.card:hover,
+  a.card:focus-visible {
+    translate: 0 -4px; /* a small lift instead of growing */
+  }
+  .photo {
+    width: 6.5rem;
+    height: 6.5rem;
+    border-radius: 50%;
+    border: 3px solid white;
+    object-fit: cover; /* crops instead of squashing */
+  }
+  .initials {
+    display: grid;
+    place-items: center;
+    background: var(--sky-bottom);
+    color: white;
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+  }
+  h3 {
+    margin-top: var(--space-xs);
+    font-family: var(--font-heading);
+    font-size: 1.15rem;
+  }
+  .avatar {
+    position: relative;
+  }
+  .team {
+    position: absolute;
+    bottom: -0.5rem;
+    left: 50%;
+    translate: -50% 4px;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--sun);
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    opacity: 0;
+    transition:
+      opacity 0.2s,
+      translate 0.2s;
+  }
+  .card:hover .team,
+  .card:focus-visible .team {
+    opacity: 1;
+    translate: -50% 0;
+  }
+  /* phones and tablets can't hover, so the tag is always showing there */
+  @media (hover: none) {
+    .team {
+      opacity: 1;
+      translate: -50% 0;
+    }
+  }
+
+  /* no motion: a plain row you scroll yourself, without the looping copy (the JS skips auto-scrolling too) */
+  @media (prefers-reduced-motion: reduce) {
+    .track li {
+      animation: none;
+    }
+    .track li[aria-hidden] {
+      display: none;
+    }
+    .card,
+    .team {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const row = document.querySelector<HTMLElement>("#team .marquee")!;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const SPEED = 0.05; // pixels per millisecond, about 50px a second
+
+  let pos = 0; // where auto-scroll wants to be (keeps the fractions scrollLeft rounds off)
+  let expected = 0; // where we last put it, to tell our scrolling apart from the user's
+  let hovering = false;
+  let holding = false; // finger down, or a card has keyboard focus
+  let resumeAt = 0; // after the user scrolls, wait a moment before taking over again
+  let last = performance.now();
+
+  // the list is drawn twice: past halfway, jump back by half (it looks identical), and the reverse at the start
+  const half = () => row.scrollWidth / 2;
+  function wrap() {
+    if (reduced) return 0;
+    const h = half();
+    if (row.scrollLeft >= h) { row.scrollLeft -= h; return -h; }
+    if (row.scrollLeft <= 0) { row.scrollLeft += h; return h; }
+    return 0;
+  }
+
+  function tick(now: number) {
+    const dt = now - last;
+    last = now;
+    if (!hovering && !holding && !dragging && now > resumeAt) {
+      pos += dt * SPEED;
+      if (pos >= half()) pos -= half();
+      row.scrollLeft = pos;
+      expected = row.scrollLeft;
+    }
+    requestAnimationFrame(tick);
+  }
+  if (!reduced) requestAnimationFrame(tick);
+
+  row.addEventListener("scroll", () => {
+    startScroll += wrap(); // keeps a drag steady when the row loops underneath it
+    if (Math.abs(row.scrollLeft - expected) > 2) {
+      // the user moved it: carry on from there once they let go
+      pos = row.scrollLeft;
+      resumeAt = performance.now() + 1500;
+    }
+    expected = row.scrollLeft;
+  });
+
+  // hovering pauses it so people can read and click
+  row.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hovering = true; });
+  row.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hovering = false; });
+  row.addEventListener("focusin", () => (holding = true));
+  row.addEventListener("focusout", () => (holding = false));
+
+  // drag with the mouse (touch screens already swipe natively)
+  let down = false;
+  let dragging = false;
+  let startX = 0;
+  let startScroll = 0;
+  row.addEventListener("pointerdown", (e) => {
+    if (e.pointerType !== "mouse") { holding = true; return; }
+    down = true;
+    startX = e.clientX;
+    startScroll = row.scrollLeft;
+  });
+  row.addEventListener("pointermove", (e) => {
+    if (!down) return;
+    const dx = e.clientX - startX;
+    // only a real drag counts, so a normal click still opens LinkedIn
+    if (!dragging && Math.abs(dx) > 5) {
+      dragging = true;
+      row.setPointerCapture(e.pointerId);
+      row.classList.add("dragging");
+    }
+    if (dragging) row.scrollLeft = startScroll - dx;
+  });
+  function release() {
+    down = false;
+    holding = false;
+    row.classList.remove("dragging");
+    pos = row.scrollLeft;
+    resumeAt = performance.now() + 1500;
+    // let the click that ends a drag be swallowed first
+    setTimeout(() => (dragging = false));
+  }
+  row.addEventListener("pointerup", release);
+  row.addEventListener("pointercancel", release);
+  // a drag that ends on a card shouldn't open their LinkedIn
+  row.addEventListener("click", (e) => { if (dragging) e.preventDefault(); }, true);
+</script>

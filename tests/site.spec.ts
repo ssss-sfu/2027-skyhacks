@@ -1,6 +1,9 @@
 import { test, expect } from '@playwright/test';
 import site from '../src/data/site.json' with { type: 'json' };
 import sponsors from '../src/data/sponsors.json' with { type: 'json' };
+import faqs from '../src/data/faq.json' with { type: 'json' };
+import team from '../src/data/team.json' with { type: 'json' };
+import past from '../src/data/past.json' with { type: 'json' };
 
 // the nav clouds float forever, so Playwright would wait for them to "settle" before clicking;
 // reduced motion stops them (the site's own reduced-motion styles), like a user who prefers it
@@ -23,7 +26,7 @@ test('page never scrolls sideways', async ({ page }) => {
 });
 
 test('every nav target section exists', async ({ page }) => {
-  for (const id of ['top', 'about', 'sponsors', 'faq', 'team']) {
+  for (const id of ['top', 'about', 'ssss', 'sponsors', 'faq', 'team']) {
     await expect(page.locator(`#${id}`)).toHaveCount(1);
   }
 });
@@ -31,7 +34,7 @@ test('every nav target section exists', async ({ page }) => {
 test.describe('desktop nav', () => {
   test.skip(({ isMobile }) => isMobile, 'desktop only');
 
-  for (const [name, id] of [['About', 'about'], ['Sponsors', 'sponsors'], ['FAQ', 'faq'], ['SSSS', 'team']]) {
+  for (const [name, id] of [['About', 'about'], ['Sponsors', 'sponsors'], ['FAQ', 'faq'], ['SSSS', 'ssss']]) {
     test(`${name} link scrolls to its section`, async ({ page }) => {
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
@@ -119,5 +122,70 @@ test('every sponsor logo file in the data actually shows up', async ({ page }) =
   const section = page.locator('#sponsors');
   for (const sponsor of sponsors.filter((s) => s.logo)) {
     await expect(section.getByRole('img', { name: sponsor.name, exact: true }), sponsor.logo).toHaveCount(1);
+  }
+});
+
+test('workshops section shows the blurb and coming soon note', async ({ page }) => {
+  const workshops = page.locator('#workshops');
+  await expect(workshops.getByRole('heading', { name: 'Workshops' })).toBeVisible();
+  await expect(workshops.getByText(site.workshops.blurb)).toBeVisible();
+  await expect(workshops.getByText(site.workshops.comingSoon)).toBeVisible();
+});
+
+test('every FAQ question opens to show its answer, one category at a time', async ({ page }) => {
+  const faq = page.locator('#faq');
+  for (const { category, questions } of faqs) {
+    await faq.getByRole('tab', { name: category }).click();
+    await expect(faq.getByRole('tab', { name: category })).toHaveAttribute('aria-selected', 'true');
+    for (const { q, a } of questions) {
+      await expect(faq.getByText(a)).toBeHidden();
+      await faq.getByText(q, { exact: true }).click();
+      await expect(faq.getByText(a)).toBeVisible();
+    }
+  }
+});
+
+test('FAQ cloud arrows step through the categories and wrap around', async ({ page }) => {
+  const faq = page.locator('#faq');
+  const firstQ = (i: number) => faq.getByText(faqs[i].questions[0].q, { exact: true });
+  await expect(firstQ(0)).toBeVisible();
+  await expect(firstQ(1)).toBeHidden();
+
+  await faq.getByRole('button', { name: 'Next FAQ category' }).click();
+  await expect(firstQ(1)).toBeVisible();
+  await expect(firstQ(0)).toBeHidden();
+
+  // back from the first category goes to the last
+  await faq.getByRole('button', { name: 'Previous FAQ category' }).click();
+  await faq.getByRole('button', { name: 'Previous FAQ category' }).click();
+  await expect(firstQ(faqs.length - 1)).toBeVisible();
+});
+
+test('team section shows every member, and their card links to LinkedIn when they have one', async ({ page }) => {
+  const section = page.locator('#team');
+  await expect(section.getByRole('heading', { name: /Meet the\s*Team/ })).toBeVisible();
+  // the scrolling row draws every card twice; only the first copy counts
+  await expect(section.locator('li:not([aria-hidden]) .card')).toHaveCount(team.length);
+  for (const member of team.filter((m) => m.linkedin)) {
+    await expect(section.getByRole('link', { name: `${member.name} on LinkedIn` })).toHaveAttribute('href', member.linkedin);
+  }
+});
+
+test('footer links to every SSSS social and the email', async ({ page }) => {
+  const footer = page.locator('footer');
+  for (const [key, name] of [['discord', 'Discord'], ['instagram', 'Instagram'], ['youtube', 'YouTube'], ['linkedin', 'LinkedIn']] as const) {
+    await expect(footer.getByRole('link', { name: `SSSS on ${name}` })).toHaveAttribute('href', site.socials[key]);
+  }
+  await expect(footer.getByRole('link', { name: site.email })).toHaveAttribute('href', `mailto:${site.email}`);
+});
+
+test('past hackathons are all listed, and a video loads only when you press play', async ({ page }) => {
+  const section = page.locator('#past');
+  for (const { year, name, video } of past) {
+    const row = section.locator('.year', { has: page.getByRole('heading', { name: `${name} ${year}`, exact: true }) });
+    await expect(row).toBeVisible();
+    await expect(row.locator('iframe')).toHaveCount(0);
+    await row.getByRole('button', { name: `Play the ${name} ${year} video` }).click();
+    await expect(row.locator('iframe')).toHaveAttribute('src', new RegExp(video));
   }
 });

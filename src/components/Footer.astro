@@ -1,0 +1,110 @@
+---
+import site from "../data/site.json";
+import ssssLogo from "../assets/brand/ssss-logo.svg";
+// Astro turns an imported .svg into a component you can drop straight into the page
+import Discord from "../assets/icons/discord.svg";
+import Instagram from "../assets/icons/instagram.svg";
+import YouTube from "../assets/icons/youtube.svg";
+import LinkedIn from "../assets/icons/linkedin.svg";
+import { Image } from "astro:assets";
+
+const socials = [
+  { name: "Discord", href: site.socials.discord, Icon: Discord },
+  { name: "Instagram", href: site.socials.instagram, Icon: Instagram },
+  { name: "YouTube", href: site.socials.youtube, Icon: YouTube },
+  { name: "LinkedIn", href: site.socials.linkedin, Icon: LinkedIn },
+];
+---
+
+<footer class="footer">
+  <div class="inner">
+    <a class="ssss" href="https://sfussss.org" target="_blank" rel="noopener">
+      <Image src={ssssLogo} alt="" width={48} height={48} />
+      <span>Run by the SFU<br />Software Systems Student Society</span>
+    </a>
+
+    <div class="contact">
+      <ul class="socials">
+        {socials.map(({ name, href, Icon }) => (
+          <li>
+            <a href={href} target="_blank" rel="noopener" aria-label={`SSSS on ${name}`}>
+              <Icon width={22} height={22} aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a class="email" href={`mailto:${site.email}`}>{site.email}</a>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: var(--space-xl);
+    background: var(--cloud);
+    color: var(--text);
+  }
+  .inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-l);
+    max-width: var(--max-width);
+    margin-inline: auto;
+    padding: var(--space-l) var(--space-m);
+  }
+  a {
+    color: inherit;
+  }
+  .ssss {
+    display: flex;
+    align-items: center;
+    gap: var(--space-m);
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.3;
+    text-decoration: none;
+  }
+  .contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: var(--space-s);
+  }
+  .socials {
+    display: flex;
+    gap: var(--space-s);
+    padding: 0;
+    list-style: none;
+  }
+  .socials a {
+    display: grid;
+    place-items: center;
+    width: 2.75rem; /* 44px: big enough to tap */
+    height: 2.75rem;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+  }
+  .socials a:hover,
+  .socials a:focus-visible {
+    background: var(--cloud-shade);
+  }
+  .email {
+    font-weight: 700;
+  }
+
+  /* phones: stack everything and centre it */
+  @media (max-width: 767px) {
+    .inner {
+      flex-direction: column;
+      text-align: center;
+    }
+    .ssss {
+      flex-direction: column;
+    }
+    .contact {
+      align-items: center;
+    }
+  }
+</style>

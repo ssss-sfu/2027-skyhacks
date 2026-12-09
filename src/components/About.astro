@@ -21,7 +21,10 @@ import site from "../data/site.json";
       <!-- two stats per paragraph: 0-1 beside the first, 2-3 beside the second -->
       <div class="stats">
         {site.stats.slice(i * 2, i * 2 + 2).map((stat, j) => (
-          <div class="stat" style={`--delay: ${(i * 2 + j) * -1.7}s`}>
+          <div
+            class:list={["stat", { wide: stat.label.length > 15 }]}
+            style={`--delay: ${(i * 2 + j) * -1.7}s`}
+          >
             <Cloud size="sm">
               <span>
                 <strong class:list={{ long: stat.value.length > 4 }}>
@@ -105,14 +108,19 @@ import site from "../data/site.json";
   }
   .stat :global(.cloud) {
     width: 15rem;
-    padding-inline: 1.5rem;
+    padding: 1.25rem 1.5rem 0.75rem; /* extra on top: the cloud's puffy top edge was crowding the number */
     font-family: var(--font-heading);
     font-size: 1.2rem;
     text-shadow: none;
   }
+  /* long labels like "hackathon at SFU Surrey" get a bigger cloud so they fit on two lines */
+  .stat.wide :global(.cloud) {
+    width: 19rem;
+  }
   .stat strong {
     display: block; /* number on top, label underneath */
     font-size: 2em;
+    margin-bottom: 0.05em; /* just a touch of air between the number and its label */
     line-height: 1;
     font-weight: 700;
     white-space: nowrap;
@@ -155,7 +163,8 @@ import site from "../data/site.json";
     .stat + .stat {
       margin: var(--space-l) 0 0;
     }
-    .stat :global(.cloud) {
+    .stat :global(.cloud),
+    .stat.wide :global(.cloud) {
       width: auto;
       padding-inline: 0.75rem;
       font-size: 0.85rem;

@@ -1,0 +1,99 @@
+---
+import { Image } from "astro:assets";
+import Section from "./Section.astro";
+import Cloud from "./Cloud.astro";
+import site from "../data/site.json";
+import photo1 from "../assets/team/xhacks1.jpg";
+
+---
+
+<Section id="ssss">
+  <div class="split">
+    <!-- the heading sits beside the photo here, so it's drawn here instead of by Section -->
+    <div class="intro">
+      <h2 class="sky-heading">
+        <span class="lead">Brought to you by the </span>
+        <Cloud size="sm" as="span">SSSS</Cloud>
+      </h2>
+      <p>{site.ssss}</p>
+    </div>
+
+    <figure class="group">
+      <Cloud size="lg">
+        <Image
+          src={photo1}
+          alt="The SFU Software Systems Student Society team that organized xHacks, posing on stage"
+          widths={[800, 1200, 1600]}
+          sizes="(max-width: 767px) 90vw, 65vw"
+        />
+      </Cloud>
+      <figcaption>The xHacks 2026 organizing team</figcaption>
+    </figure>
+  </div>
+</Section>
+
+<style>
+  .split {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr); /* the heading takes only what it needs, the photo gets the rest */
+    align-items: center;
+    gap: var(--space-xl);
+    /* wider than the other sections so the photo can be big; centred on the page */
+    width: min(1400px, 100vw - 2 * var(--space-l));
+    margin-left: 50%;
+    translate: -50% 0;
+  }
+  .intro {
+    width: min-content; /* as wide as the heading; the paragraph wraps to match instead of pushing the photo narrower */
+  }
+  .intro p {
+    margin-top: var(--space-l);
+    color: var(--text-on-sky);
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    text-shadow: 0 2px 8px rgb(11 42 91 / 0.35); /* same contrast help as the About text */
+  }
+  h2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  .lead {
+    font-size: 0.55em;
+    white-space: nowrap; /* keeps "the" from dropping onto its own line */
+  }
+  .group {
+    margin: 0;
+    rotate: 2deg; /* a little playful tilt */
+    text-align: center;
+  }
+  .group :global(.cloud) {
+    padding: var(--space-s); /* just enough that the frame's painted edge doesn't cover the photo */
+  }
+  .group img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 0.5rem;
+  }
+  figcaption {
+    margin-top: var(--space-m);
+    color: var(--text-on-sky);
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-shadow: 0 2px 8px rgb(11 42 91 / 0.35);
+  }
+
+  /* phones: heading on top, photo underneath */
+  @media (max-width: 767px) {
+    .split {
+      grid-template-columns: 1fr;
+    }
+    .intro {
+      width: auto;
+    }
+  }
+</style>

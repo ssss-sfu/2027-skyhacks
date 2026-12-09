@@ -1,0 +1,169 @@
+---
+import Section from "./Section.astro";
+import Cloud from "./Cloud.astro";
+import past from "../data/past.json";
+---
+
+<Section id="past" title="Our" cloud="Past Hackathons">
+  <div class="years">
+    {past.map(({ year, name, blurb, video }) => (
+      <article class="year">
+        <div class="text">
+          <h3>{name} {year}</h3>
+          <p>{blurb}</p>
+        </div>
+
+        <Cloud size="lg">
+          <!-- only the thumbnail loads up front; the YouTube player loads when you press play -->
+          <div class="video" data-video={video} data-title={`${name} ${year} recap video`}>
+            <button type="button" class="play" aria-label={`Play the ${name} ${year} video`}>
+              <img
+                src={`https://i.ytimg.com/vi/${video}/hqdefault.jpg`}
+                alt=""
+                loading="lazy"
+                width="480"
+                height="360"
+              />
+              <Cloud size="sm" as="span"><span aria-hidden="true">▶</span></Cloud>
+            </button>
+          </div>
+        </Cloud>
+      </article>
+    ))}
+  </div>
+</Section>
+
+<style>
+  /* one row per year: text beside the video, swapping sides each row; wider than other sections (a bit narrower than the SSSS photo) */
+  .years {
+    display: grid;
+    gap: var(--space-xl);
+    padding-top: var(--space-m);
+    width: min(1200px, 100vw - 2 * var(--space-l));
+    margin-left: 50%;
+    translate: -50% 0;
+  }
+  .year {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: var(--space-l);
+  }
+  .year:nth-child(even) {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  }
+  .year:nth-child(even) .text {
+    order: 1;
+  }
+  .text {
+    color: var(--text-on-sky);
+    text-shadow: 0 2px 8px rgb(11 42 91 / 0.35); /* same contrast help as the About text */
+  }
+  h3 {
+    margin-bottom: var(--space-s);
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+  }
+  .text p {
+    font-size: 1.15rem;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .year :global(.cloud--lg) {
+    padding: var(--space-s); /* thin, so the video gets the room; still enough that the frame doesn't cover it */
+  }
+  .video {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 0.5rem;
+    background: var(--sky-top);
+  }
+  .play {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    cursor: pointer;
+  }
+  /* the thumbnail sits under a sky wash, with a cloud play button floating in the middle */
+  .play img,
+  .play::after {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .play img {
+    object-fit: cover; /* YouTube thumbnails are 4:3 with black bars; this crops them to 16:9 */
+  }
+  .play::after {
+    content: "";
+    background: linear-gradient(rgb(3 112 215 / 0.45), rgb(72 180 251 / 0.25));
+    transition: opacity 0.2s;
+  }
+  .play :global(.cloud--sm) {
+    z-index: 1;
+    white-space: nowrap;
+    width: clamp(5rem, 18%, 7rem);
+    padding: 0.25rem 1rem;
+    font-family: var(--font-heading);
+    font-size: clamp(1.25rem, 2vw, 1.6rem);
+    font-weight: 700;
+    filter: drop-shadow(0 4px 6px rgb(11 42 91 / 0.25));
+    transition: translate 0.2s;
+  }
+  .play:hover::after,
+  .play:focus-visible::after {
+    opacity: 0.4;
+  }
+  .play:hover :global(.cloud--sm),
+  .play:focus-visible :global(.cloud--sm) {
+    translate: 0 -4px;
+  }
+  .video :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  @media (max-width: 767px) {
+    /* phones: text, then video */
+    .year,
+    .year:nth-child(even) {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .year:nth-child(even) .text {
+      order: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .play::after,
+    .play :global(.cloud--sm) {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // press play: swap the thumbnail for the YouTube player (youtube-nocookie sets no cookies until it plays)
+  document.querySelectorAll<HTMLElement>("#past .video").forEach((box) => {
+    const button = box.querySelector("button")!;
+    button.addEventListener("click", () => {
+      const player = document.createElement("iframe");
+      player.src = `https://www.youtube-nocookie.com/embed/${box.dataset.video}?autoplay=1`;
+      player.title = box.dataset.title!;
+      player.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+      player.referrerPolicy = "strict-origin-when-cross-origin";
+      button.replaceWith(player);
+      player.focus();
+    });
+  });
+</script>
