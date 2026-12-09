@@ -134,9 +134,12 @@ import site from "../data/site.json";
   @media (max-width: 767px) {
     .about {
       gap: var(--space-l);
+      padding-block: var(--space-l); /* same as the other sections on phones */
     }
     h2 {
       margin-bottom: 0;
+      font-size: min(2.25rem, 8.4vw); /* small enough that "What is SkyHacks?" fits on one line */
+      white-space: nowrap;
     }
     .row,
     .row:nth-of-type(even) {

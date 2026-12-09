@@ -91,9 +91,23 @@ import photo1 from "../assets/team/xhacks1.jpg";
   @media (max-width: 767px) {
     .split {
       grid-template-columns: 1fr;
+      gap: var(--space-l);
+      width: calc(100vw - var(--space-m)); /* nearly edge to edge, so the photo is as big as it can be */
     }
     .intro {
       width: auto;
+      padding-inline: var(--space-s);
+    }
+    figcaption {
+      font-size: 1.05rem;
+    }
+    /* bigger than the other phone headings so it reads as its own section, not the end of About */
+    h2 {
+      font-size: 3rem;
+    }
+    .intro p {
+      margin-top: var(--space-m);
+      font-size: 1.05rem;
     }
   }
 </style>

@@ -118,6 +118,13 @@ import site from "../data/site.json";
     .hero-cloud {
       width: 210%;
     }
+    /* no side padding on phones, so the logo can use the full width */
+    .hero-card {
+      padding-inline: 0;
+    }
+    h1 img {
+      width: 90vw;
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {

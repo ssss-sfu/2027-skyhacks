@@ -161,6 +161,27 @@ const initials = (name: string) =>
     translate: -50% 0;
   }
   /* phones and tablets can't hover, so the tag is always showing there */
+  /* phones: smaller cards, so they don't dwarf the heading */
+  @media (max-width: 767px) {
+    .card {
+      width: 11.5rem;
+      height: 11rem;
+      padding: 1.25rem;
+    }
+    .photo {
+      width: 5rem;
+      height: 5rem;
+    }
+    .initials {
+      font-size: 1.6rem;
+    }
+    h3 {
+      font-size: 0.95rem;
+    }
+    .team {
+      font-size: 0.7rem;
+    }
+  }
   @media (hover: none) {
     .team {
       opacity: 1;

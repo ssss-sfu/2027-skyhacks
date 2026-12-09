@@ -38,4 +38,20 @@ const { id, title, cloud } = Astro.props;
   .lead {
     font-size: 0.55em;
   }
+  /* long words like "Past Hackathons" would make a very tall cloud at the usual shape, so section clouds may be flatter;
+     the word sits a little low, on the cloud's white middle rather than its top */
+  .sky-heading :global(.cloud.cloud--sm) {
+    aspect-ratio: 3.5;
+    padding: 0.3em 0.6em 0.15em;
+  }
+  /* phones: half the space between sections, so the gap doesn't fill the screen */
+  @media (max-width: 767px) {
+    .section {
+      padding-block: var(--space-l);
+    }
+    /* bigger headings on phones (same as the SSSS one), so they stand out from the clouds around them */
+    h2 {
+      font-size: 3rem;
+    }
+  }
 </style>
