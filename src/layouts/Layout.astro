@@ -1,5 +1,6 @@
 ---
 // runs at build time V
+import { Font } from "astro:assets";
 import "../styles/tokens.css";
 import "../styles/global.css";
 
@@ -9,28 +10,43 @@ interface Props {
 }
 const {
   title = "SkyHacks 2027 | SystemsHacks",
-  description = "SFU Surrey’s 24-hour hackathon, Jan 30–31, 2027.",
+  description = "SFU Surrey’s 24-hour, beginner-friendly hackathon, Jan 30–31, 2027.",
 } = Astro.props;
+// link previews need full URLs; the image is the hero at 1200×630 (Discord, LinkedIn, iMessage)
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/og.jpg", Astro.site);
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
+    <!-- marks that JS runs before first paint, so the nav can start hidden over the hero without flashing -->
+    <script is:inline>document.documentElement.classList.add("js");</script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta name="theme-color" content="#0370D7" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SystemsHacks" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="The SkyHacks logo on a cloud: The Sky's the Limit, Jan 30–31, 2027, SRYE, SFU Surrey" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/png" href="/favicon-96.png" sizes="96x96" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@500;600;700&family=Nunito:wght@400;700&family=DM+Sans:wght@600&display=swap"
-    />
+    <Font cssVariable="--font-heading" preload={[{ weight: 700 }]} />
+    <Font cssVariable="--font-body" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-ssss" />
   </head>
   <body>
     <!-- Main Page Content -->

@@ -15,9 +15,9 @@ const [b1, b2] = [await cloud(button1), await cloud(button2)];
 
 const links = [
   { href: "#about", label: "About", bg: b1 },
-  { href: "#sponsors", label: "Sponsors", bg: b2 },
-  { href: "#faq", label: "FAQ", bg: b1 },
   { href: "#ssss", label: "SSSS", bg: b2 },
+  { href: "#sponsors", label: "Sponsors", bg: b1 },
+  { href: "#faq", label: "FAQ", bg: b2 },
 ];
 const home = { href: "#top", label: "Home", bg: b2 };
 ---
@@ -85,6 +85,7 @@ const home = { href: "#top", label: "Home", bg: b2 };
   }
 
   .logo {
+    flex: none; /* never squeezed by the clouds */
     transition: scale 0.2s;
   }
   .logo:hover {
@@ -125,6 +126,12 @@ const home = { href: "#top", label: "Home", bg: b2 };
       translate 0.2s,
       filter 0.2s;
   }
+  /* the section you're reading (script below): lifted, with a navy underline */
+  .cloud-link[aria-current] {
+    translate: 0 -3px;
+    text-decoration: underline 3px;
+    text-underline-offset: 5px;
+  }
   .cloud-link:hover,
   .cloud-link:focus-visible {
     translate: 0 -3px;
@@ -136,6 +143,21 @@ const home = { href: "#top", label: "Home", bg: b2 };
   .sun--bar {
     flex: none;
     margin-left: auto; /* pushes the sun to the right edge */
+  }
+
+  /* ---- big screens: everything a step larger, to fill the taller nav (from 1280, where it all still fits) ---- */
+  @media (min-width: 1280px) {
+    .logo img {
+      width: 210px;
+    }
+    .cloud-link {
+      height: 4rem;
+      font-size: 1.15rem;
+    }
+    .sun--bar {
+      padding: 0.6rem 1.5rem;
+      font-size: 1.1rem;
+    }
   }
 
   /* ---- phone ---- */
@@ -162,7 +184,8 @@ const home = { href: "#top", label: "Home", bg: b2 };
     display: none;
   }
 
-  @media (max-width: 767px) {
+  /* phones and tablets: logo, four clouds and the sun need about 1080px, so below that it's the menu */
+  @media (max-width: 1099px) {
     .nav {
       gap: var(--space-m);
       padding-inline: var(--space-m);
@@ -239,10 +262,20 @@ const home = { href: "#top", label: "Home", bg: b2 };
     }
   }
 
+  /* clean hero: the bar stays out of view over the hero and slides in once About scrolls up (script below).
+     Only when JS runs (html.js), so without it the nav is simply always there. */
+  .nav {
+    transition: translate 0.3s ease;
+  }
+  :global(html.js) .nav:not(.shown, :focus-within, :has(.links.open)) {
+    translate: 0 calc(-100% - 1rem); /* the extra rem clears the bobbing clouds' shadows */
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .links li {
       animation: none;
     }
+    .nav,
     .logo,
     .cloud-link {
       transition: none;
@@ -262,7 +295,7 @@ const home = { href: "#top", label: "Home", bg: b2 };
   }
 
   // leaving phone size (e.g. rotating to landscape) closes the menu, or the page would stay blocked behind it
-  matchMedia("(max-width: 767px)").addEventListener("change", (e) => {
+  matchMedia("(max-width: 1099px)").addEventListener("change", (e) => {
     if (!e.matches) setOpen(false);
   });
 
@@ -275,6 +308,34 @@ const home = { href: "#top", label: "Home", bg: b2 };
   menu.addEventListener("click", (e) => {
     if ((e.target as HTMLElement).closest("a")) setOpen(false);
   });
+
+  // clean hero: show the bar once About fills the top of the screen (the hero's ↓ arrow scrolls there too)
+  const nav = document.querySelector<HTMLElement>(".nav")!;
+  const hero = document.querySelector<HTMLElement>(".hero");
+  const update = () => nav.classList.toggle("shown", !hero || scrollY > hero.offsetHeight - innerHeight * 0.4);
+  addEventListener("scroll", update, { passive: true });
+  update(); // a reload partway down the page shows it straight away
+
+  // highlight the link for the section crossing a line 40% down the screen;
+  // a section without a link (Past, Team) keeps the link of the last linked section above it
+  const navLinks = [...nav.querySelectorAll<HTMLAnchorElement>(".cloud-link")];
+  const owner = new Map<Element, string>();
+  let last = "";
+  document.querySelectorAll("main section[id]").forEach((s) => {
+    if (navLinks.some((a) => a.getAttribute("href") === `#${s.id}`)) last = `#${s.id}`;
+    owner.set(s, last);
+  });
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        const href = owner.get(entry.target);
+        navLinks.forEach((a) => (a.getAttribute("href") === href ? a.setAttribute("aria-current", "location") : a.removeAttribute("aria-current")));
+      }
+    },
+    { rootMargin: "-40% 0px -59% 0px" }, // a thin band, so only one section counts at a time
+  );
+  owner.forEach((_, s) => observer.observe(s));
 
   // Esc closes it and puts focus back on the button
   document.addEventListener("keydown", (e) => {

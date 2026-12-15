@@ -49,9 +49,11 @@ section[id] {
   scroll-margin-top: calc(var(--nav-height) + var(--space-m));
 }
 
+/* two-tone ring: the yellow shows on the deep blue, the navy inner edge on the white clouds and light sky */
 :focus-visible {
   outline: 3px solid var(--sun);
   outline-offset: 3px;
+  box-shadow: 0 0 0 3px var(--text);
 }
 
 .visually-hidden {

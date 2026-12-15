@@ -22,7 +22,7 @@ import photo1 from "../assets/team/xhacks.jpg";
       <Cloud size="lg">
         <Image
           src={photo1}
-          alt="The SFU Software Systems Student Society team that organized xHacks, posing on stage"
+          alt="The SFU Software Systems Student Society team that organized xHacks, posing with gold X HACKS balloons"
           widths={[800, 1200, 1600]}
           sizes="(max-width: 767px) 90vw, 65vw"
         />
@@ -49,7 +49,7 @@ import photo1 from "../assets/team/xhacks.jpg";
   .intro p {
     margin-top: var(--space-l);
     color: var(--text-on-sky);
-    font-size: 1.15rem;
+    font-size: 1.2rem; /* 19.2px bold is WCAG large text, which needs 3:1 on the sky */
     font-weight: 700;
     line-height: 1.5;
     text-align: center;
@@ -98,16 +98,12 @@ import photo1 from "../assets/team/xhacks.jpg";
       width: auto;
       padding-inline: var(--space-s);
     }
-    figcaption {
-      font-size: 1.05rem;
-    }
     /* bigger than the other phone headings so it reads as its own section, not the end of About */
     h2 {
       font-size: 3rem;
     }
     .intro p {
       margin-top: var(--space-m);
-      font-size: 1.05rem;
     }
   }
 </style>
