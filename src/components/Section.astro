@@ -12,7 +12,7 @@ const { id, title, cloud } = Astro.props;
 <section id={id} class="section">
   <!-- no title or cloud: the section draws its own heading -->
   {(title || cloud) && (
-    <h2 class="sky-heading">
+    <h2 class:list={["sky-heading", { long: cloud && cloud.length > 6 }]}>
       <!-- the trailing space keeps "Meet the Team" reading as separate words for screen readers -->
       {title && <span class="lead">{title} </span>}
       {cloud && <Cloud size="sm" as="span">{cloud}</Cloud>}
@@ -38,9 +38,9 @@ const { id, title, cloud } = Astro.props;
   .lead {
     font-size: 0.55em;
   }
-  /* long words like "Past Hackathons" would make a very tall cloud at the usual shape, so section clouds may be flatter;
+  /* long words like "Past Hackathons" would make a very tall cloud at the usual shape, so their clouds are flatter (short words keep the usual shape, or the cloud gets wider instead);
      the word sits a little low, on the cloud's white middle rather than its top */
-  .sky-heading :global(.cloud.cloud--sm) {
+  .sky-heading.long :global(.cloud.cloud--sm) {
     aspect-ratio: 3.5;
     padding: 0.3em 0.6em 0.15em;
   }

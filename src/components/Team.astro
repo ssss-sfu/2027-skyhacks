@@ -118,6 +118,7 @@ const initials = (name: string) =>
     height: 6.5rem;
     border-radius: 50%;
     border: 3px solid white;
+    box-shadow: 0 4px 10px rgb(11 42 91 / 0.25); /* same navy as the cloud shadows, so the photo sits on the card */
     object-fit: cover; /* crops instead of squashing */
   }
   .initials {
@@ -211,8 +212,9 @@ const initials = (name: string) =>
 
   let pos = 0; // where auto-scroll wants to be (keeps the fractions scrollLeft rounds off)
   let expected = 0; // where we last put it, to tell our scrolling apart from the user's
-  let hovering = false;
-  let holding = false; // finger down, or a card has keyboard focus
+  let touching = false; // a finger is on the row
+  // only mice hover; on touch screens :hover sticks after a tap and would freeze the row
+  const canHover = matchMedia("(hover: hover)").matches;
   let resumeAt = 0; // after the user scrolls, wait a moment before taking over again
   let last = performance.now();
 
@@ -229,7 +231,11 @@ const initials = (name: string) =>
   function tick(now: number) {
     const dt = now - last;
     last = now;
-    if (!hovering && !holding && !dragging && now > resumeAt) {
+    // asked fresh each frame: flags set by enter/leave or focus events got stuck on after a click
+    // or when the page scrolled the row out from under a still pointer
+    const hovered = canHover && row.matches(":hover"); // hovering pauses it so people can read and click
+    const keyboard = row.querySelector(":focus-visible"); // Tab focus, not a mouse click on a card
+    if (!hovered && !keyboard && !touching && !dragging && now > resumeAt) {
       pos += dt * SPEED;
       if (pos >= half()) pos -= half();
       row.scrollLeft = pos;
@@ -249,19 +255,13 @@ const initials = (name: string) =>
     expected = row.scrollLeft;
   });
 
-  // hovering pauses it so people can read and click
-  row.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hovering = true; });
-  row.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") hovering = false; });
-  row.addEventListener("focusin", () => (holding = true));
-  row.addEventListener("focusout", () => (holding = false));
-
   // drag with the mouse (touch screens already swipe natively)
   let down = false;
   let dragging = false;
   let startX = 0;
   let startScroll = 0;
   row.addEventListener("pointerdown", (e) => {
-    if (e.pointerType !== "mouse") { holding = true; return; }
+    if (e.pointerType !== "mouse") { touching = true; return; }
     down = true;
     startX = e.clientX;
     startScroll = row.scrollLeft;
@@ -279,7 +279,7 @@ const initials = (name: string) =>
   });
   function release() {
     down = false;
-    holding = false;
+    touching = false;
     row.classList.remove("dragging");
     pos = row.scrollLeft;
     resumeAt = performance.now() + 1500;

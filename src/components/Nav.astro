@@ -261,6 +261,11 @@ const home = { href: "#top", label: "Home", bg: b2 };
     document.querySelectorAll<HTMLElement>("main, footer").forEach((el) => (el.inert = open)); // keyboard focus stays in the menu while it covers the page
   }
 
+  // leaving phone size (e.g. rotating to landscape) closes the menu, or the page would stay blocked behind it
+  matchMedia("(max-width: 767px)").addEventListener("change", (e) => {
+    if (!e.matches) setOpen(false);
+  });
+
   // clicking the toggle button opens/closes the menu
   toggle.addEventListener("click", () => {
     setOpen(toggle.getAttribute("aria-expanded") !== "true");

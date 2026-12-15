@@ -4,7 +4,7 @@
     "questions": [
       {
         "q": "What is a hackathon?",
-        "a": "A hackathon is an event where teams of 2–4 build (or \"hack\") a project from scratch in a short amount of time. At SkyHacks, you have 24 hours to try new tools, bring an idea to life, and meet fellow students, mentors, and industry professionals along the way."
+        "a": "A hackathon is an event where teams of 1–4 build (or \"hack\") a project from scratch in a short amount of time. At SkyHacks, you have 24 hours to try new tools, bring an idea to life, and meet fellow students, mentors, and industry professionals along the way."
       },
       {
         "q": "Who can attend?",
@@ -29,7 +29,7 @@
     "questions": [
       {
         "q": "How big can my team be?",
-        "a": "Teams can have 2–4 people, and every project has to be submitted by a team."
+        "a": "Teams can have 1–4 people, and every project has to be submitted by a team."
       },
       {
         "q": "What if I don't have a team?",

@@ -1,4 +1,5 @@
 [
+  {"name": "Nutanix", "logo": "nutanix.svg", "url": "https://careers.nutanix.com/en/nutanix-vancouver/", "tier": "sponsor"},
   {"name": "BC Tech Association", "logo": "bc-tech-association.svg", "url": "https://wearebctech.com", "tier": "sponsor"},
   {"name": "CodeCrafters", "logo": "codecrafters.svg", "url": "https://codecrafters.io", "tier": "sponsor"},
   {"name": "Lovable", "logo": "lovable.svg", "url": "https://lovable.dev", "tier": "sponsor"},
@@ -12,7 +13,7 @@
   {"name": "SFU DNS", "logo": "dns.jpg", "url": "https://www.instagram.com/sfu_dns/", "tier": "collab"},
   {"name": "SFU WiCS", "logo": "wics.png", "url": "https://sfuwics.com", "tier": "collab"},
   {"name": "SFU Team Phantom", "logo": "team-phantom.png", "url": "https://www.sfuformulasae.ca/", "tier": "collab"},
-  {"name": "SFU Enactus", "logo": "enactus.svg", "url": "https://www.enactussfu.ca", "tier": "collab"},
+  {"name": "SFU Enactus", "logo": "enactus.png", "url": "https://www.enactussfu.ca", "tier": "collab"},
   {"name": "SFU Faculty of Applied Sciences", "logo": "fas.png", "url": "https://www.sfu.ca/fas.html", "tier": "collab"},
   {"name": "SFSS", "logo": "sfss.png", "url": "https://sfss.ca", "tier": "collab"}
 ]
