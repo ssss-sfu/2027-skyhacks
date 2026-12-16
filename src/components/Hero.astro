@@ -1,5 +1,5 @@
 ---
-import { Image } from "astro:assets";
+import { Image, Picture } from "astro:assets";
 import logo from "../assets/brand/logo.png";
 import bigCloud from "../assets/clouds/cloud-large-1.png";
 import site from "../data/site.json";
@@ -8,8 +8,11 @@ import site from "../data/site.json";
 <section class="hero" id="top">
   <!-- logo + details sit together on one big cloud -->
   <div class="hero-card">
-    <Image
+    <!-- AVIF is a third of the WebP size here (mostly the soft transparent edges), and this cloud is the phone LCP -->
+    <Picture
       src={bigCloud}
+      formats={["avif", "webp"]}
+      quality={60}
       alt=""
       class="hero-cloud"
       width={1600}

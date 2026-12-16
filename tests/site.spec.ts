@@ -13,14 +13,33 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
+// the nav stays out of view over the hero, so nav tests scroll to the first section first
+const pastHero = (page) => page.locator('#about').evaluate((el) => el.scrollIntoView());
+
+test('nav is hidden over the hero and shows once you head down', async ({ page }) => {
+  const nav = page.getByRole('navigation', { name: 'Main' });
+  await expect(nav).not.toBeInViewport();
+  await page.getByRole('link', { name: 'Scroll to About' }).click();
+  await expect(nav).toBeInViewport();
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(nav).not.toBeInViewport();
+});
+
 test('page has a title and the logo as its main heading', async ({ page }) => {
   await expect(page).toHaveTitle(/SkyHacks/);
   await expect(page.getByRole('heading', { level: 1, name: /SkyHacks/ })).toBeVisible();
 });
 
+test('link preview image is set and served', async ({ page, request }) => {
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content');
+  expect(image).toMatch(/^https:\/\/systemshacks\.com\/og\.jpg$/);
+  expect((await request.get('/og.jpg')).ok()).toBe(true); // same file, served locally
+});
+
 test('page never scrolls sideways', async ({ page }) => {
+  // clientWidth, not innerWidth: phones widen innerWidth to fit the overflow (and zoom out), hiding it
   const overflow = await page.evaluate(
-    () => document.documentElement.scrollWidth - window.innerWidth,
+    () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
   );
   expect(overflow).toBeLessThanOrEqual(0);
 });
@@ -36,6 +55,7 @@ test.describe('desktop nav', () => {
 
   for (const [name, id] of [['About', 'about'], ['Sponsors', 'sponsors'], ['FAQ', 'faq'], ['SSSS', 'ssss']]) {
     test(`${name} link scrolls to its section`, async ({ page }) => {
+      await pastHero(page);
       await page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name, exact: true }).click();
       await expect(page).toHaveURL(new RegExp(`#${id}$`));
       await expect(page.locator(`#${id}`)).toBeInViewport();
@@ -49,6 +69,8 @@ test.describe('phone menu', () => {
   // scoped to the header: Astro's dev toolbar also has a "Menu" button
   const menuButton = (page) => page.getByRole('banner').getByRole('button', { name: 'Menu' });
   const menu = (page) => page.locator('#nav-menu');
+
+  test.beforeEach(async ({ page }) => pastHero(page));
 
   test('opens full screen and closes with Esc', async ({ page }) => {
     await expect(menu(page)).toBeHidden();

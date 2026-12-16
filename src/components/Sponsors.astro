@@ -62,7 +62,7 @@ const groups = [
 
   <p class="ask">
     Want to help SkyHacks take off?{" "}
-    <a href={`mailto:${site.sponsorEmail}`}>Sponsor us!</a>
+    <a class="sun" href={`mailto:${site.sponsorEmail}`}>Sponsor us!</a>
   </p>
 </Section>
 
@@ -130,8 +130,9 @@ const groups = [
     font-weight: 700;
     text-shadow: var(--sky-text-shadow);
   }
-  .ask a {
-    color: var(--sun);
+  .ask .sun {
+    margin-top: var(--space-s);
+    text-shadow: none;
   }
 
   /* phones: two clouds per row, spreading into the section's side padding */

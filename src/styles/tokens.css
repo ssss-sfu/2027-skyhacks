@@ -2,7 +2,7 @@
   /* sky */
   --sky-top: #0370d7;
   --sky-mid: #2995eb;
-  --sky-bottom: #48b4fb;
+  --sky-bottom: #2b8fe6; /* was #48b4fb: white text on it fell below 3:1 */
 
   /* clouds */
   --cloud: #e9fee5;
@@ -13,9 +13,7 @@
   --text-on-sky: #ffffff; /* only on the deep blue at the top */
   --sun: #f5c451;
 
-  /* placeholder fonts for now... */
-  --font-heading: "DynaPuff", system-ui, sans-serif;
-  --font-body: "Nunito", system-ui, sans-serif;
+  /* --font-heading (DynaPuff), --font-body (Nunito) and --font-ssss (DM Sans) come from astro.config.mjs */
 
   /* spacing */
   --space-xs: 0.25rem;
@@ -27,4 +25,11 @@
   --radius: 1rem;
   --nav-height: 5rem;
   --max-width: 1100px;
+}
+
+/* big screens get a bigger nav (Nav.astro sizes the logo and clouds to match) */
+@media (min-width: 1280px) {
+  :root {
+    --nav-height: 6rem;
+  }
 }

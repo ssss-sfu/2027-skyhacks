@@ -66,7 +66,7 @@ import past from "../data/past.json";
     font-weight: 700;
   }
   .text p {
-    font-size: 1.15rem;
+    font-size: 1.2rem; /* 19.2px bold is WCAG large text, which needs 3:1 on the sky */
     font-weight: 700;
     line-height: 1.5;
   }
@@ -141,6 +141,10 @@ import past from "../data/past.json";
     }
     .year:nth-child(even) .text {
       order: 0;
+    }
+    /* "Past Hackathons" is about 9 times as wide as its font size, so at full size it's wider than a phone and pushes the whole page sideways */
+    :global(#past .sky-heading .cloud--sm) {
+      font-size: min(1em, 9vw);
     }
   }
 

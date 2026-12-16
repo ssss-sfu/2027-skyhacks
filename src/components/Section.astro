@@ -51,7 +51,7 @@ const { id, title, cloud } = Astro.props;
     }
     /* bigger headings on phones (same as the SSSS one), so they stand out from the clouds around them */
     h2 {
-      font-size: 3rem;
+      font-size: min(3rem, 13vw); /* 13vw only kicks in below ~370px, where "Workshops" would be wider than the screen */
     }
   }
 </style>
