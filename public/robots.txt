@@ -1,0 +1,15 @@
+# AI training crawlers: not allowed to copy the site
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Bytespider
+User-agent: meta-externalagent
+User-agent: cohere-training-data-crawler
+Disallow: /
+
+# everyone else, including search engines and AI search/answer tools
+# (OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot), can read it
+User-agent: *
+Allow: /
