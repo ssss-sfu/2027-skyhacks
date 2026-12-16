@@ -1,12 +1,12 @@
 # SkyHacks 2027
 
-WIP Website for SkyHacks 2027 (SystemsHacks) run by the Software Systems Student Society (SSSS).
+Website for SkyHacks 2027 (SystemsHacks) run by the Software Systems Student Society (SSSS).
 
 Date: Jan 30–31, 2027
 
 Location: SFU Surrey
 
-Built with [Astro](https://astro.build). Deploys to GitHub Pages at [systemshacks.com](https://systemshacks.com).
+Built with [Astro](https://astro.build). Live at [systemshacks.com](https://systemshacks.com): every push to `main` runs the Playwright tests, and once they pass it deploys to GitHub Pages (`.github/workflows/astro.yml`). Past years live at `20XX.systemshacks.com`, one repo each.
 
 ## Run locally
 
@@ -31,4 +31,4 @@ src/
 public/               favicons, copied as-is
 ```
 
-content TODO: button label, links, FAQ, sponsors, team, edit `src/data/`.
+To change content (CTA, FAQ, sponsors, team), edit `src/data/`. Every image in `src/assets/team/` and `src/assets/sponsors/` ships with the site, so keep only files in use there.

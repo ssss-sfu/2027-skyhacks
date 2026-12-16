@@ -4,11 +4,11 @@
     "questions": [
       {
         "q": "What is a hackathon?",
-        "a": "A hackathon is an event where teams of 1–4 build (or \"hack\") a project from scratch in a short amount of time. At SkyHacks, you have 24 hours to try new tools, bring an idea to life, and meet fellow students, mentors, and industry professionals along the way."
+        "a": "A hackathon is an event where teams of 1-4 build (or \"hack\") a project from scratch in a short amount of time. At SkyHacks, you have 24 hours to try new tools, bring an idea to life, and meet fellow students, mentors, and industry professionals along the way!"
       },
       {
         "q": "Who can attend?",
-        "a": "Any undergraduate or college student currently enrolled at a post-secondary school, from any program. You don't need to be at SFU. We currently aren't accepting high school students or graduate students. Hackers of all experience levels are welcome, and first-time hackers get priority when we review applications."
+        "a": "Any undergraduate or college student currently enrolled at a post-secondary school, from any program (You don't need to be at SFU!). We currently aren't accepting high school students or graduate students. Hackers of all experience levels are welcome, and first-time hackers get priority when we review applications."
       },
       {
         "q": "Where is the venue?",
@@ -16,7 +16,7 @@
       },
       {
         "q": "What if I don't have any experience?",
-        "a": "Perfect, SkyHacks is built for you. Come to our workshops before the event, pick a small idea, and ask our mentors whenever you get stuck. You'll leave with new skills, new friends, and a project you built yourself."
+        "a": "Perfect, SkyHacks is built for you! Come to our workshops before the event, pick a small idea, and ask our mentors whenever you get stuck. You'll leave with new skills, new friends, and a project you built yourself."
       },
       {
         "q": "Why should I join SkyHacks?",
@@ -29,15 +29,15 @@
     "questions": [
       {
         "q": "How big can my team be?",
-        "a": "Teams can have 1–4 people, and every project has to be submitted by a team."
+        "a": "Teams can have 1-4 people, and every project has to be submitted by a team."
       },
       {
         "q": "What if I don't have a team?",
-        "a": "You're definitely not the only one. On the morning of the event, we'll run a team formation session where everyone without a team can meet and team up on the spot. You can also look for teammates in our Discord before the event."
+        "a": "You're definitely not the only one! On the morning of the event, we'll run a team formation session where everyone without a team can meet and team up on the spot. You can also look for teammates in our Discord before the event."
       },
       {
         "q": "How can I register my team?",
-        "a": "Each teammate registers on their own. You don't need to tell us who's on your team before the event, just make sure everyone registers."
+        "a": "Each teammate must register on their own. You don't need to tell us who's on your team before the event, just make sure everyone registers."
       }
     ]
   },
@@ -46,7 +46,7 @@
     "questions": [
       {
         "q": "Is there a theme?",
-        "a": "Yes. This year's theme is The Sky's the Limit: look up, think big, and build something ambitious. Take it literally with a wildfire smoke alert or a flight delay predictor, head to the cloud with a cloud cost tracker or a file backup tool, or see the bigger picture with a data visualization or a degree planner. It's a prompt, not a rule, so aim as high as you want!"
+        "a": "Yes :) This year's theme is The Sky's the Limit: look up, think big, and build something ambitious. Take it literally with a wildfire smoke alert or a flight delay predictor, head to the cloud with a cloud cost tracker or a file backup tool, or see the bigger picture with a data visualization or a degree planner. It's a prompt, not a rule, so aim as high as you want!"
       },
       {
         "q": "Can I work on a project I started before?",
@@ -58,11 +58,11 @@
       },
       {
         "q": "Do I need to stay overnight?",
-        "a": "No, staying overnight is optional, and you're free to head home and come back. If you plan to stay, bring what you need to be comfortable, like a pillow, blanket, or warm clothes."
+        "a": "No, staying overnight is optional, and you're free to head home and come back. If you plan to stay overnight, bring what you need to be comfortable, like a pillow, blanket, or warm clothes."
       },
       {
         "q": "What should I bring?",
-        "a": "Your laptop, charger, student ID, and anything you need to stay comfortable. We'll share a packing list with everyone before the event."
+        "a": "Your laptop, charger, student ID, and anything you need to stay comfortable. We'll share a more detailed packing list with everyone before the event."
       }
     ]
   }

@@ -61,6 +61,15 @@ test.describe('desktop nav', () => {
       await expect(page.locator(`#${id}`)).toBeInViewport();
     });
   }
+
+  // sections without their own link keep the link of the section above them lit
+  for (const [id, name] of [['about', 'About'], ['past', 'SSSS'], ['workshops', 'Sponsors'], ['team', 'FAQ']]) {
+    test(`reading #${id} highlights ${name}`, async ({ page }) => {
+      await page.locator(`#${id}`).evaluate((el) => el.scrollIntoView({ block: 'center' }));
+      await expect(page.getByRole('navigation', { name: 'Main' }).getByRole('link', { name, exact: true }))
+        .toHaveAttribute('aria-current', 'location');
+    });
+  }
 });
 
 test.describe('phone menu', () => {
