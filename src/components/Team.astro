@@ -210,7 +210,7 @@ const initials = (name: string) =>
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const SPEED = 0.05; // pixels per millisecond, about 50px a second
 
-  let pos = 0; // where auto-scroll wants to be (keeps the fractions scrollLeft rounds off)
+  let pos = 1; // where auto-scroll wants to be (keeps the fractions scrollLeft rounds off)
   let expected = 0; // where we last put it, to tell our scrolling apart from the user's
   let touching = false; // a finger is on the row
   // only mice hover; on touch screens :hover sticks after a tap and would freeze the row
@@ -218,13 +218,14 @@ const initials = (name: string) =>
   let resumeAt = 0; // after the user scrolls, wait a moment before taking over again
   let last = performance.now();
 
-  // the list is drawn twice: past halfway, jump back by half (it looks identical), and the reverse at the start
+  // the list is drawn twice: past halfway, jump back by half (it looks identical), and the reverse at the start.
+  // Everything stays between 1 and half + 1: with a shared edge at 0, auto-scroll and this jump undid each other every frame (the shake)
   const half = () => row.scrollWidth / 2;
   function wrap() {
     if (reduced) return 0;
     const h = half();
-    if (row.scrollLeft >= h) { row.scrollLeft -= h; return -h; }
-    if (row.scrollLeft <= 0) { row.scrollLeft += h; return h; }
+    if (row.scrollLeft > h + 1) { row.scrollLeft -= h; return -h; }
+    if (row.scrollLeft < 1) { row.scrollLeft += h; return h; }
     return 0;
   }
 
@@ -237,7 +238,7 @@ const initials = (name: string) =>
     const keyboard = row.querySelector(":focus-visible"); // Tab focus, not a mouse click on a card
     if (!hovered && !keyboard && !touching && !dragging && now > resumeAt) {
       pos += dt * SPEED;
-      if (pos >= half()) pos -= half();
+      if (pos > half() + 1) pos -= half();
       row.scrollLeft = pos;
       expected = row.scrollLeft;
     }
@@ -246,7 +247,9 @@ const initials = (name: string) =>
   if (!reduced) requestAnimationFrame(tick);
 
   row.addEventListener("scroll", () => {
-    startScroll += wrap(); // keeps a drag steady when the row loops underneath it
+    const jump = wrap();
+    startScroll += jump; // keeps a drag steady when the row loops underneath it
+    expected += jump; // our own jump isn't the user scrolling
     if (Math.abs(row.scrollLeft - expected) > 2) {
       // the user moved it: carry on from there once they let go
       pos = row.scrollLeft;
