@@ -9,6 +9,9 @@ import past from '../src/data/past.json' with { type: 'json' };
 // reduced motion stops them (the site's own reduced-motion styles), like a user who prefers it
 test.use({ reducedMotion: 'reduce' });
 
+// while the teaser is up (site.json teaser.on), the full site isn't built; tests/teaser.spec.ts covers that page
+test.skip(site.teaser.on, 'teaser is on');
+
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });

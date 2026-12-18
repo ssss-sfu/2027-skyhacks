@@ -8,14 +8,18 @@ import site from "../data/site.json";
 interface Props {
   title?: string;
   description?: string;
+  image?: string; // link preview image in public/, 1200×630
+  imageAlt?: string;
 }
 const {
   title = "SkyHacks 2027 | SystemsHacks",
   description = `SFU Surrey’s 24-hour, beginner-friendly hackathon, ${site.dates}.`,
+  image: imagePath = "/og.jpg",
+  imageAlt = `The SkyHacks logo on a cloud: ${site.tagline}, ${site.dates}, ${site.location}`,
 } = Astro.props;
 // link previews need full URLs; the image is the hero at 1200×630 (Discord, LinkedIn, iMessage)
 const url = new URL(Astro.url.pathname, Astro.site);
-const image = new URL("/og.jpg", Astro.site);
+const image = new URL(imagePath, Astro.site);
 ---
 
 <!doctype html>
@@ -38,7 +42,7 @@ const image = new URL("/og.jpg", Astro.site);
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`The SkyHacks logo on a cloud: ${site.tagline}, ${site.dates}, ${site.location}`} />
+    <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
 
     <link rel="icon" href="/favicon.ico" sizes="48x48" />

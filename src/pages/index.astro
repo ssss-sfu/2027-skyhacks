@@ -12,8 +12,26 @@ import Team from "../components/Team.astro";
 import Organizers from "../components/Organizers.astro";
 import Past from "../components/Past.astro";
 import Footer from "../components/Footer.astro";
+import site from "../data/site.json";
+
+// teaser.on in site.json: only the hero (without the event name) and the footer, until the full reveal
+const { teaser } = site;
 ---
 
+{teaser.on ? (
+<Layout
+  title={teaser.headline}
+  description={`SFU Surrey's annual hackathon, ${site.dates}.`}
+  image="/og-teaser.jpg"
+  imageAlt={`${teaser.headline} on a cloud: ${site.dates}, ${site.location}`}
+>
+  <SkyClouds />
+  <main>
+    <Hero teaser />
+  </main>
+  <Footer />
+</Layout>
+) : (
 <Layout>
   <SkyClouds />
   <Nav />
@@ -29,3 +47,4 @@ import Footer from "../components/Footer.astro";
   </main>
   <Footer />
 </Layout>
+)}

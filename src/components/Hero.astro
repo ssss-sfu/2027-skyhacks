@@ -3,6 +3,9 @@ import { Image, Picture } from "astro:assets";
 import logo from "../assets/brand/logo.png";
 import bigCloud from "../assets/clouds/cloud-large-1.png";
 import site from "../data/site.json";
+
+// teaser: the event name, logo and theme stay hidden until the full reveal
+const { teaser = false } = Astro.props;
 ---
 
 <section class="hero" id="top">
@@ -21,29 +24,37 @@ import site from "../data/site.json";
       loading="eager"
       fetchpriority="high"
     />
-    <h1>
-      <Image
-        src={logo}
-        alt={site.name}
-        width={1400}
-        loading="eager"
-        fetchpriority="high"
-      />
-    </h1>
-    <p class="tagline">{site.tagline}</p>
+    {teaser ? (
+      <h1 class="teaser-headline">{site.teaser.headline}</h1>
+    ) : (
+      <>
+        <h1>
+          <Image
+            src={logo}
+            alt={site.name}
+            width={1400}
+            loading="eager"
+            fetchpriority="high"
+          />
+        </h1>
+        <p class="tagline">{site.tagline}</p>
+      </>
+    )}
     <p class="when">
       {site.dates} · {site.location}
     </p>
-    <p class="presents">{site.presents}</p>
+    {!teaser && <p class="presents">{site.presents}</p>}
   </div>
 
   <a href={site.cta.href} class="sun sun--big">
     {site.cta.label}
   </a>
 
-  <a href="#about" class="scroll-hint" aria-label="Scroll to About">
-    ↓
-  </a>
+  {!teaser && (
+    <a href="#about" class="scroll-hint" aria-label="Scroll to About">
+      ↓
+    </a>
+  )}
 </section>
 
 <style>
@@ -81,6 +92,12 @@ import site from "../data/site.json";
   h1 img {
     width: min(720px, 80vw);
     filter: drop-shadow(0 6px 10px rgb(11 42 91 / 0.25));
+  }
+  .teaser-headline {
+    max-width: 12ch;
+    font-family: var(--font-heading);
+    font-size: clamp(2.75rem, 9vw, 5.5rem);
+    line-height: 1.05;
   }
   .tagline {
     margin-top: var(--space-s);
