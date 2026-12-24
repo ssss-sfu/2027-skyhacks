@@ -69,6 +69,7 @@ import categories from "../data/faq.json";
     margin-bottom: var(--space-l);
   }
   [role="tab"] {
+    min-height: 44px; /* big enough to tap */
     padding: var(--space-xs) var(--space-m);
     border: 2px solid var(--cloud);
     border-radius: 999px;
@@ -83,6 +84,13 @@ import categories from "../data/faq.json";
   [role="tab"][aria-selected="true"] {
     background: var(--cloud);
     color: var(--text);
+  }
+
+  @media (max-width: 767px) {
+    [role="tab"] {
+      padding-inline: 0.75rem; /* all three fit on one line from 360px */
+      font-size: 1rem;
+    }
   }
 
   .faq {

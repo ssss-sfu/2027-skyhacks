@@ -2,8 +2,23 @@
 import { Image } from "astro:assets";
 import Section from "./Section.astro";
 import Cloud from "./Cloud.astro";
+import RoundArrow from "./RoundArrow.astro";
 import site from "../data/site.json";
-import photo1 from "../assets/team/xhacks.jpg";
+import organizers from "../assets/team/xhacks.jpg";
+import crowd from "../assets/event/xhacks-2026-crowd.webp";
+
+const photos = [
+  {
+    src: organizers,
+    alt: "The SFU Software Systems Student Society team that organized xHacks, posing with gold X HACKS balloons",
+    caption: "The xHacks 2026 organizing team",
+  },
+  {
+    src: crowd,
+    alt: "The xHacks 2026 participants filling the seats of a lecture hall at SFU Surrey",
+    caption: "XHacks 2026 attendees!",
+  },
+];
 
 ---
 
@@ -18,17 +33,26 @@ import photo1 from "../assets/team/xhacks.jpg";
       <p>{site.ssss}</p>
     </div>
 
-    <figure class="group">
-      <Cloud size="lg">
-        <Image
-          src={photo1}
-          alt="The SFU Software Systems Student Society team that organized xHacks, posing with gold X HACKS balloons"
-          widths={[800, 1200, 1600]}
-          sizes="(max-width: 767px) 90vw, 65vw"
-        />
-      </Cloud>
-      <figcaption>The xHacks 2026 organizing team</figcaption>
-    </figure>
+    <div class="gallery" role="group" aria-label="xHacks 2026 photos">
+      <!-- the photos are stacked in the same spot and the arrows fade between them, so the page never jumps -->
+      <div class="photos" aria-live="polite">
+        {photos.map(({ src, alt, caption }, i) => (
+          <figure class:list={["group", { on: i === 0 }]}>
+            <Cloud size="lg">
+              <Image
+                src={src}
+                alt={alt}
+                widths={[800, 1200, 1600]}
+                sizes="(max-width: 767px) 90vw, 65vw"
+              />
+            </Cloud>
+            <figcaption>{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <RoundArrow class="arrow" step={-1} aria-label="Previous photo" />
+      <RoundArrow class="arrow arrow--next" step={1} aria-label="Next photo" />
+    </div>
   </div>
 </Section>
 
@@ -65,10 +89,39 @@ import photo1 from "../assets/team/xhacks.jpg";
     font-size: 0.55em;
     white-space: nowrap; /* keeps "the" from dropping onto its own line */
   }
+  .photos {
+    display: grid;
+    align-items: center;
+  }
   .group {
+    grid-area: 1 / 1;
+    visibility: hidden; /* also hides it from screen readers and Tab */
+    opacity: 0;
+    transition:
+      opacity 0.3s,
+      visibility 0.3s;
     margin: 0;
     rotate: 2deg; /* a little playful tilt */
     text-align: center;
+  }
+  .group.on {
+    visibility: visible;
+    opacity: 1;
+  }
+  /* small round buttons on the photo's left and right edges */
+  .gallery {
+    position: relative;
+    --edge: 4.25rem; /* past the painted frame (3rem) and its padding, onto the photo */
+  }
+  .arrow {
+    position: absolute;
+    top: calc(50% - 1.4rem); /* middle of the photo, not counting the caption */
+    left: var(--edge);
+    translate: 0 -50%;
+  }
+  .arrow--next {
+    left: auto;
+    right: var(--edge);
   }
   .group :global(.cloud) {
     padding: var(--space-s); /* just enough that the frame's painted edge doesn't cover the photo */
@@ -94,6 +147,9 @@ import photo1 from "../assets/team/xhacks.jpg";
       gap: var(--space-l);
       width: calc(100vw - var(--space-m)); /* nearly edge to edge, so the photo is as big as it can be */
     }
+    .gallery {
+      --edge: 3.1rem; /* the frame is thinner on phones */
+    }
     .intro {
       width: auto;
       padding-inline: var(--space-s);
@@ -106,4 +162,22 @@ import photo1 from "../assets/team/xhacks.jpg";
       margin-top: var(--space-m);
     }
   }
+
+  @media (prefers-reduced-motion: reduce) {
+    .group {
+      transition: none;
+    }
+  }
 </style>
+
+<script>
+  const gallery = document.querySelector<HTMLElement>("#ssss .gallery")!;
+  const photos = [...gallery.querySelectorAll(".group")];
+  let current = 0;
+  gallery.querySelectorAll<HTMLButtonElement>(".arrow").forEach((arrow) =>
+    arrow.addEventListener("click", () => {
+      current = (current + Number(arrow.dataset.step) + photos.length) % photos.length; // wraps around at either end
+      photos.forEach((photo, i) => photo.classList.toggle("on", i === current));
+    }),
+  );
+</script>

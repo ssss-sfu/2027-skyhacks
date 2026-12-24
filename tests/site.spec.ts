@@ -224,6 +224,33 @@ test('footer links to every SSSS social and the email', async ({ page }) => {
   await expect(footer.getByRole('link', { name: site.email })).toHaveAttribute('href', `mailto:${site.email}`);
 });
 
+test('SSSS photo arrows switch the photo and its caption, and wrap around', async ({ page }) => {
+  const gallery = page.getByRole('group', { name: 'xHacks 2026 photos' });
+  const team = gallery.getByText('The xHacks 2026 organizing team');
+  const everyone = gallery.getByText('XHacks 2026 attendees!');
+  await expect(team).toBeVisible();
+  await expect(everyone).toBeHidden();
+
+  await gallery.getByRole('button', { name: 'Next photo' }).click();
+  await expect(everyone).toBeVisible();
+  await expect(team).toBeHidden();
+
+  await gallery.getByRole('button', { name: 'Next photo' }).click();
+  await expect(team).toBeVisible();
+});
+
+test('past hackathon arrows step through the years on phones, and wrap around', async ({ page, isMobile }) => {
+  test.skip(!isMobile, 'phone only; desktop shows every year at once');
+  const section = page.locator('#past');
+  const year = (i: number) => section.getByRole('heading', { name: `${past[i].name} ${past[i].year}`, exact: true });
+  await section.scrollIntoViewIfNeeded();
+  await section.getByRole('button', { name: 'Next hackathon' }).click();
+  await expect(year(1)).toBeInViewport({ ratio: 1 });
+  await section.getByRole('button', { name: 'Previous hackathon' }).click();
+  await section.getByRole('button', { name: 'Previous hackathon' }).click();
+  await expect(year(past.length - 1)).toBeInViewport({ ratio: 1 });
+});
+
 test('past hackathons are all listed, and a video loads only when you press play', async ({ page }) => {
   const section = page.locator('#past');
   for (const { year, name, video } of past) {

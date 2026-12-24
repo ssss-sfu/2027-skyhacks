@@ -1,10 +1,16 @@
 ---
 import Section from "./Section.astro";
 import Cloud from "./Cloud.astro";
+import RoundArrow from "./RoundArrow.astro";
 import past from "../data/past.json";
 ---
 
 <Section id="past" title="Our" cloud="Past Hackathons" shape={4}>
+  <!-- phones only: the years sit in a row you swipe or step through -->
+  <div class="arrows">
+    <RoundArrow step={-1} aria-label="Previous hackathon" />
+    <RoundArrow step={1} aria-label="Next hackathon" />
+  </div>
   <div class="years">
     {past.map(({ year, name, blurb, video }) => (
       <article class="year">
@@ -71,6 +77,10 @@ import past from "../data/past.json";
     line-height: 1.5;
   }
 
+  .arrows {
+    display: none;
+  }
+
   .year :global(.cloud--lg) {
     padding: var(--space-s); /* thin, so the video gets the room; still enough that the frame doesn't cover it */
   }
@@ -133,14 +143,34 @@ import past from "../data/past.json";
   }
 
   @media (max-width: 767px) {
-    /* phones: text, then video */
+    /* phones: one row that snaps from year to year, with the next one peeking in at the edge */
+    .years {
+      --side: var(--space-l);
+      display: flex;
+      align-items: start;
+      gap: var(--space-m);
+      width: 100vw;
+      padding: var(--space-m) var(--side);
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scrollbar-width: none; /* the arrows and the peeking card do its job */
+    }
     .year,
     .year:nth-child(even) {
-      grid-template-columns: 1fr;
+      flex: 0 0 100%;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-m);
       text-align: center;
+      scroll-snap-align: center;
     }
-    .year:nth-child(even) .text {
-      order: 0;
+    /* video first, so the videos line up however long the text is */
+    .year .text {
+      order: 1;
+    }
+    .arrows {
+      display: flex;
+      justify-content: center;
+      gap: var(--space-l);
     }
     /* "Past Hackathons" is about 9 times as wide as its font size, so at full size it's wider than a phone and pushes the whole page sideways */
     :global(#past .sky-heading .cloud--sm) {
@@ -157,6 +187,18 @@ import past from "../data/past.json";
 </style>
 
 <script>
+  // phones: the arrows move the row by one year, and wrap around at either end
+  const years = document.querySelector<HTMLElement>("#past .years")!;
+  document.querySelectorAll<HTMLButtonElement>("#past .arrows button").forEach((arrow) =>
+    arrow.addEventListener("click", () => {
+      const cards = [...years.children] as HTMLElement[];
+      const width = cards[1].offsetLeft - cards[0].offsetLeft;
+      const next = (Math.round(years.scrollLeft / width) + Number(arrow.dataset.step) + cards.length) % cards.length;
+      const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      years.scrollTo({ left: next * width, behavior: calm ? "instant" : "smooth" });
+    }),
+  );
+
   // press play: swap the thumbnail for the YouTube player (youtube-nocookie sets no cookies until it plays)
   document.querySelectorAll<HTMLElement>("#past .video").forEach((box) => {
     const button = box.querySelector("button")!;

@@ -1,0 +1,50 @@
+---
+// small round arrow button, for stepping through photos and past hackathons.
+// The section's own script listens for clicks and reads data-step (-1 or 1)
+import type { HTMLAttributes } from "astro/types";
+
+interface Props extends HTMLAttributes<"button"> {
+  step: -1 | 1;
+  "aria-label": string;
+}
+const { step, class: className, ...rest } = Astro.props;
+---
+
+<button type="button" class:list={["round-arrow", className]} data-step={step} {...rest}>
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d={step === -1 ? "m15 5-7 7 7 7" : "m9 5 7 7-7 7"}></path></svg>
+</button>
+
+<style>
+  .round-arrow {
+    display: grid;
+    place-items: center;
+    width: 2.75rem; /* 44px: big enough to tap */
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--cloud);
+    color: var(--text);
+    cursor: pointer;
+    transition: color 0.2s, scale 0.2s;
+  }
+  .round-arrow svg {
+    width: 1.5rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 3.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  @media (hover: hover) {
+    .round-arrow:hover {
+      color: var(--text-hover);
+      scale: 1.08;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .round-arrow {
+      transition: none;
+    }
+  }
+</style>

@@ -1,16 +1,65 @@
 ---
+import { Image } from "astro:assets";
 import Section from "./Section.astro";
+import Cloud from "./Cloud.astro";
 import site from "../data/site.json";
+import hacking from "../assets/event/systemshacks-hacking.webp";
 ---
 
 <Section id="workshops" cloud="Workshops" shape={2}>
-  <p class="blurb">{site.workshops.blurb}</p>
+  <div class="split">
+    <div>
+      <p class="blurb">{site.workshops.blurb}</p>
+      <!-- placeholder until the workshop list exists (see Phase 5 in the plan) -->
+      <p class="soon">{site.workshops.comingSoon}</p>
+    </div>
 
-  <!-- placeholder until the workshop list exists (see Phase 5 in the plan) -->
-  <p class="soon">{site.workshops.comingSoon}</p>
+    <div class="photo">
+      <Cloud size="lg">
+        <Image
+          src={hacking}
+          alt="Teams working on their laptops around shared tables at a past SystemsHacks"
+          widths={[500, 800, 1200, 1600]}
+          sizes="(max-width: 1023px) 90vw, 760px"
+        />
+      </Cloud>
+    </div>
+  </div>
 </Section>
 
 <style>
+  .split {
+    display: grid;
+    gap: var(--space-l);
+    justify-items: center;
+  }
+  .photo {
+    width: 100%;
+    max-width: 46rem;
+  }
+  .photo :global(.cloud--lg) {
+    padding: var(--space-s); /* thin, like the Past videos */
+  }
+  .photo img {
+    border-radius: 0.5rem;
+  }
+  /* wide screens: words on the left, photo on the right */
+  @media (min-width: 1024px) {
+    .split {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.8fr);
+      align-items: center;
+      gap: var(--space-l);
+      /* wider than its Section so the photo can be big, like Past */
+      width: var(--wide-width);
+      margin-left: 50%;
+      translate: -50% 0;
+    }
+    .split .blurb,
+    .split .soon {
+      text-align: left;
+    }
+  }
+
   /* same look as the About paragraphs: big white text on the sky */
   .blurb {
     max-width: 38rem;
