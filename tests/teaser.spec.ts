@@ -16,6 +16,14 @@ test('teaser hides the event name everywhere, including the tab title and link p
   expect(await page.locator('meta[property="og:image"]').getAttribute('content')).toMatch(/og-teaser\.jpg$/);
 });
 
+test('the not-found page hides the event name too', async ({ page }) => {
+  await page.goto('/no-such-page');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Page not\s*found/);
+  const html = await page.content();
+  expect(html).not.toContain(site.name.split(' ')[0]);
+  expect(html).not.toContain(site.tagline);
+});
+
 test('teaser shows the date, place and call to action', async ({ page }) => {
   await expect(page.getByText(`${site.dates} · ${site.location}`)).toBeVisible();
   await expect(page.getByRole('link', { name: site.cta.label })).toHaveAttribute('href', site.cta.href);

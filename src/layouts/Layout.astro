@@ -8,15 +8,19 @@ import site from "../data/site.json";
 interface Props {
   title?: string;
   description?: string;
-  image?: string; // link preview image in public/, 1200×630
-  imageAlt?: string;
 }
+// while the teaser is up, no page may give away the event name
+const { teaser } = site;
 const {
-  title = "SkyHacks 2027 | SystemsHacks",
-  description = `SFU Surrey’s 24-hour, beginner-friendly hackathon, ${site.dates}.`,
-  image: imagePath = "/og.jpg",
-  imageAlt = `The SkyHacks logo on a cloud: ${site.tagline}, ${site.dates}, ${site.location}`,
+  title = teaser.on ? teaser.headline : "SkyHacks 2027 | SystemsHacks",
+  description = teaser.on
+    ? `SFU Surrey's annual hackathon, ${site.dates}.`
+    : `SFU Surrey’s 24-hour, beginner-friendly hackathon, ${site.dates}.`,
 } = Astro.props;
+const imagePath = teaser.on ? "/og-teaser.jpg" : "/og.jpg";
+const imageAlt = teaser.on
+  ? `${teaser.headline} on a cloud: ${site.dates}, ${site.location}`
+  : `The SkyHacks logo on a cloud: ${site.tagline}, ${site.dates}, ${site.location}`;
 // link previews need full URLs; the image is the hero at 1200×630 (Discord, LinkedIn, iMessage)
 const url = new URL(Astro.url.pathname, Astro.site);
 const image = new URL(imagePath, Astro.site);
@@ -52,6 +56,15 @@ const image = new URL(imagePath, Astro.site);
     <Font cssVariable="--font-heading" preload={[{ weight: 700 }]} />
     <Font cssVariable="--font-body" preload={[{ weight: 400 }]} />
     <Font cssVariable="--font-ssss" />
+
+    <!-- Umami visitor stats (no cookies); data-domains keeps local previews and CI out of the numbers -->
+    <script
+      is:inline
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="d115c12e-2788-45bb-afa3-8431f670eda6"
+      data-domains="systemshacks.com"
+    ></script>
   </head>
   <body>
     <!-- Main Page Content -->

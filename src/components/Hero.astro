@@ -46,7 +46,7 @@ const { teaser = false } = Astro.props;
     {!teaser && <p class="presents">{site.presents}</p>}
   </div>
 
-  <a href={site.cta.href} class="sun sun--big">
+  <a href={site.cta.href} class="sun sun--big" data-umami-event={site.cta.label}>
     {site.cta.label}
   </a>
 
@@ -114,6 +114,7 @@ const { teaser = false } = Astro.props;
   }
 
   .sun--big {
+    position: relative; /* keeps the button in front of the big cloud when they overlap */
     padding: 0.75rem 2rem;
     font-size: 1.25rem;
   }

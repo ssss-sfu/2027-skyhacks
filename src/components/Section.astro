@@ -1,12 +1,14 @@
 ---
+import type { ComponentProps } from "astro/types";
 import Cloud from "./Cloud.astro";
 
 interface Props {
   id: string;
   title?: string; // smaller white words that sit above the cloud
   cloud?: string; // the main word, centred on a cloud
+  shape?: ComponentProps<typeof Cloud>["shape"]; // which cloud, so neighbouring headings differ
 }
-const { id, title, cloud } = Astro.props;
+const { id, title, cloud, shape } = Astro.props;
 ---
 
 <section id={id} class="section">
@@ -15,7 +17,7 @@ const { id, title, cloud } = Astro.props;
     <h2 class:list={["sky-heading", { long: cloud && cloud.length > 6 }]}>
       <!-- the trailing space keeps "Meet the Team" reading as separate words for screen readers -->
       {title && <span class="lead">{title} </span>}
-      {cloud && <Cloud size="sm" as="span">{cloud}</Cloud>}
+      {cloud && <Cloud size="sm" shape={shape} as="span">{cloud}</Cloud>}
     </h2>
   )}
   <slot />

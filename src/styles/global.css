@@ -30,6 +30,18 @@ body {
     var(--sky-bottom)
   );
 }
+/* the full site's sky turns to sunrise further down (the teaser and 404 are one screen tall, so they stay blue).
+   White text stays at 3:1 or better down to 94%; below that, keep text on clouds or paper */
+body:has(#team) {
+  background: linear-gradient(
+    var(--sky-top),
+    var(--sky-bottom) 42%,
+    #4a80dc 60%,
+    #8469c9 76%,
+    #c8638f 90%,
+    #f0915f
+  );
+}
 
 h1,
 h2,

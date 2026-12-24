@@ -7,7 +7,7 @@ import site from "../data/site.json";
   <h2 class="sky-heading">
     What is{" "}
     <span class="nowrap">
-      <Cloud size="sm" as="span">
+      <Cloud size="sm" shape={2} as="span">
         SkyHacks
       </Cloud>
       ?
@@ -42,9 +42,9 @@ import site from "../data/site.json";
 
 <style>
   .about {
-    max-width: var(--max-width);
+    width: var(--wide-width);
     margin-inline: auto;
-    padding: var(--space-xl) var(--space-m);
+    padding-block: var(--space-xl);
     display: grid;
     gap: var(--space-xl);
     color: var(--text-on-sky);
@@ -68,11 +68,16 @@ import site from "../data/site.json";
   .row p {
     flex: 1; /* takes all the room the clouds leave */
     max-width: 38rem;
-    text-align: center;
-    text-wrap: balance; /* evens out line lengths, so no single word hangs on the last line */
+    text-wrap: pretty; /* no single word hangs on the last line */
     font-size: clamp(1.3rem, 2vw, 1.55rem);
     font-weight: 700;
     line-height: 1.5;
+  }
+  /* lighter only once the text reaches 24px: smaller white text on the sky must stay bold to be readable (WCAG large text) */
+  @media (min-width: 1200px) {
+    .row p {
+      font-weight: 600;
+    }
   }
 
   .stats {
@@ -95,7 +100,7 @@ import site from "../data/site.json";
     rotate: -6deg;
   }
   /* first row flips the diagonal: the first cloud drops, the second rises */
-  @media (min-width: 768px) {
+  @media (min-width: 1024px) {
     .row:nth-of-type(odd) .stat:first-child {
       margin-top: var(--space-xl);
     }
@@ -131,7 +136,8 @@ import site from "../data/site.json";
   }
 
 
-  @media (max-width: 767px) {
+  /* phones and tablets: beside the clouds, the text would only have room for a word or two per line */
+  @media (max-width: 1023px) {
     .about {
       gap: var(--space-l);
       padding-block: var(--space-l); /* same as the other sections on phones */
@@ -141,16 +147,20 @@ import site from "../data/site.json";
       font-size: min(2.25rem, 8.4vw); /* small enough that "What is SkyHacks?" fits on one line */
       white-space: nowrap;
     }
+    .row p {
+      flex: none;
+    }
     .row,
     .row:nth-of-type(even) {
       flex-direction: column;
-      align-items: center;
+      align-items: flex-start;
       gap: var(--space-l);
     }
     /* each pair sits side by side under its paragraph */
     .stats {
       display: grid;
       width: 100%;
+      max-width: 34rem; /* tablets: keeps the clouds from growing huge */
       margin-top: 0;
       grid-template-columns: repeat(
         2,
@@ -166,6 +176,12 @@ import site from "../data/site.json";
       width: auto;
       padding-inline: 0.75rem;
       font-size: 0.85rem;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .about {
+      width: calc(100% - 2 * var(--space-m)); /* narrower side margins, like SSSS */
     }
   }
 

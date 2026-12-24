@@ -1,18 +1,13 @@
 ---
 import Section from "./Section.astro";
-import Cloud from "./Cloud.astro";
 import site from "../data/site.json";
 ---
 
-<Section id="workshops" cloud="Workshops">
+<Section id="workshops" cloud="Workshops" shape={2}>
   <p class="blurb">{site.workshops.blurb}</p>
 
   <!-- placeholder until the workshop list exists (see Phase 5 in the plan) -->
-  <div class="soon">
-    <Cloud size="md">
-      <p>{site.workshops.comingSoon}</p>
-    </Cloud>
-  </div>
+  <p class="soon">{site.workshops.comingSoon}</p>
 </Section>
 
 <style>
@@ -29,21 +24,20 @@ import site from "../data/site.json";
     text-shadow: var(--sky-text-shadow);
   }
 
-  /* centres the framed cloud under the blurb */
-  .soon {
-    display: flex;
-    justify-content: center;
-    margin-top: var(--space-l);
+  @media (min-width: 1200px) {
+    .blurb {
+      font-weight: 600; /* same reason as About */
+    }
   }
-  .soon p {
+
+  /* plain text, not a box: it isn't clickable, and the FAQ cards below that are look like boxes */
+  .soon {
+    margin-top: var(--space-l);
+    text-align: center;
+    color: var(--text-on-sky);
     font-family: var(--font-heading);
     font-size: clamp(1.25rem, 3vw, 1.75rem);
     font-weight: 700;
-  }
-  /* phones: a quieter note, so it doesn't compete with the section headings */
-  @media (max-width: 767px) {
-    .soon p {
-      font-size: 1.05rem;
-    }
+    text-shadow: var(--sky-text-shadow);
   }
 </style>

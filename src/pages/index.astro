@@ -16,15 +16,30 @@ import site from "../data/site.json";
 
 // teaser.on in site.json: only the hero (without the event name) and the footer, until the full reveal
 const { teaser } = site;
+
+// event details for search engines and AI tools (schema.org), full site only: it has the event name
+const event = {
+  "@context": "https://schema.org",
+  "@type": "Event",
+  name: site.name,
+  description: site.about[0],
+  startDate: site.startDate,
+  endDate: site.endDate,
+  eventStatus: "https://schema.org/EventScheduled",
+  eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+  location: {
+    "@type": "Place",
+    name: site.location,
+    address: { "@type": "PostalAddress", addressLocality: "Surrey", addressRegion: "BC", addressCountry: "CA" },
+  },
+  image: new URL("/og.jpg", Astro.site),
+  url: Astro.site,
+  organizer: { "@type": "Organization", name: "SFU Software Systems Student Society", url: "https://sfussss.org" },
+};
 ---
 
 {teaser.on ? (
-<Layout
-  title={teaser.headline}
-  description={`SFU Surrey's annual hackathon, ${site.dates}.`}
-  image="/og-teaser.jpg"
-  imageAlt={`${teaser.headline} on a cloud: ${site.dates}, ${site.location}`}
->
+<Layout>
   <SkyClouds />
   <main>
     <Hero teaser />
@@ -33,6 +48,7 @@ const { teaser } = site;
 </Layout>
 ) : (
 <Layout>
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(event)} />
   <SkyClouds />
   <Nav />
   <main>

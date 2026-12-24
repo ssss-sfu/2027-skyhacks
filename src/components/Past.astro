@@ -4,7 +4,7 @@ import Cloud from "./Cloud.astro";
 import past from "../data/past.json";
 ---
 
-<Section id="past" title="Our" cloud="Past Hackathons">
+<Section id="past" title="Our" cloud="Past Hackathons" shape={4}>
   <div class="years">
     {past.map(({ year, name, blurb, video }) => (
       <article class="year">
@@ -34,12 +34,12 @@ import past from "../data/past.json";
 </Section>
 
 <style>
-  /* one row per year: text beside the video, swapping sides each row; wider than other sections (a bit narrower than the SSSS photo) */
+  /* one row per year: text beside the video, swapping sides each row; as wide as About (a bit narrower than the SSSS photo) */
   .years {
     display: grid;
     gap: var(--space-xl);
     padding-top: var(--space-m);
-    width: min(1200px, 100vw - 2 * var(--space-l));
+    width: var(--wide-width);
     margin-left: 50%;
     translate: -50% 0;
   }
@@ -84,14 +84,14 @@ import past from "../data/past.json";
   .play {
     position: relative;
     display: grid;
-    place-items: center;
+    place-items: end; /* the play cloud sits in the corner, clear of each year's logo */
     width: 100%;
     height: 100%;
-    padding: 0;
+    padding: var(--space-s);
     border: 0;
     cursor: pointer;
   }
-  /* the thumbnail sits under a sky wash, with a cloud play button floating in the middle */
+  /* the thumbnail sits under a sky wash, with a cloud play button in the bottom right corner */
   .play img,
   .play::after {
     position: absolute;

@@ -39,6 +39,17 @@ test('link preview image is set and served', async ({ page, request }) => {
   expect((await request.get('/og.jpg')).ok()).toBe(true); // same file, served locally
 });
 
+test('event details for search engines match the site', async ({ page }) => {
+  const event = JSON.parse((await page.locator('script[type="application/ld+json"]').textContent())!);
+  expect(event).toMatchObject({ '@type': 'Event', name: site.name, startDate: site.startDate, endDate: site.endDate });
+});
+
+test('a wrong address shows our not-found page with a way home', async ({ page }) => {
+  await page.goto('/no-such-page');
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText(/Page not\s*found/);
+  await expect(page.getByRole('link', { name: 'Back to home' })).toHaveAttribute('href', '/');
+});
+
 test('page never scrolls sideways', async ({ page }) => {
   // clientWidth, not innerWidth: phones widen innerWidth to fit the overflow (and zoom out), hiding it
   const overflow = await page.evaluate(

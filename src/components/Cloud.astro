@@ -1,17 +1,21 @@
 ---
 // build time code
 import { getImage } from "astro:assets";
-import puff from "../assets/clouds/cloud-button-1.png";
+import puff1 from "../assets/clouds/cloud-button-1.png";
+import puff2 from "../assets/clouds/cloud-button-2.png";
 import frame from "../assets/clouds/frame-wide.png";
 
 interface Props {
   // sm: puffy cloud for short labels and headings
-  // md / lg: framed cloud box for paragraphs; stretches to any size
-  size?: "sm" | "md" | "lg";
+  // lg: framed cloud box for photos and videos; stretches to any size
+  size: "sm" | "lg";
+  // sm only: 1 and 2 are the two painted clouds, 3 and 4 are the same two mirrored
+  shape?: 1 | 2 | 3 | 4;
   // "span" lets a cloud sit inside a heading or a sentence
   as?: "div" | "span";
 }
-const { size = "md", as: Tag = "div" } = Astro.props;
+const { size, shape = 1, as: Tag = "div" } = Astro.props;
+const puff = shape % 2 ? puff1 : puff2;
 
 const puffBg = await getImage({ src: puff, format: "webp", width: 800 });
 
@@ -32,7 +36,7 @@ const style =
     : `--frame-bg: url(${frameBg.src}); --slice: ${slice}`;
 ---
 
-<Tag class:list={["cloud", `cloud--${size}`]} style={style}>
+<Tag class:list={["cloud", `cloud--${size}`, { mirrored: shape > 2 }]} style={style}>
   <slot />
 </Tag>
 
@@ -51,8 +55,22 @@ const style =
     background: var(--cloud-bg) center / 100% 100% no-repeat;
   }
 
+  /* the art moves to its own layer, so it can flip without flipping the words */
+  .cloud--sm.mirrored {
+    position: relative;
+    isolation: isolate;
+    background: none;
+  }
+  .mirrored::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--cloud-bg) center / 100% 100% no-repeat;
+    scale: -1 1;
+  }
+
   /* framed cloud box */
-  .cloud--md,
   .cloud--lg {
     border-style: solid;
     border-color: transparent;
@@ -65,7 +83,6 @@ const style =
     isolation: isolate;
   }
   /* the middle: plain aqua, tucked slightly under the frame so no seam shows */
-  .cloud--md::before,
   .cloud--lg::before {
     content: "";
     position: absolute;
@@ -73,20 +90,12 @@ const style =
     z-index: -1;
     background: var(--cloud-shade);
   }
-  .cloud--md {
-    border-width: 2.25rem;
-    padding: 0.25rem 0.75rem;
-  }
   .cloud--lg {
     border-width: 3rem;
     padding: 1rem 1.5rem;
   }
 
   @media (max-width: 767px) {
-    .cloud--md {
-      border-width: 1.75rem;
-      padding: 0;
-    }
     .cloud--lg {
       border-width: 2.25rem;
       padding: 0.25rem 0.5rem;

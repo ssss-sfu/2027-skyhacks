@@ -4,7 +4,7 @@ import Cloud from "./Cloud.astro";
 import categories from "../data/faq.json";
 ---
 
-<Section id="faq" cloud="FAQ">
+<Section id="faq" cloud="FAQ" shape={3}>
   <!-- one category at a time: pick one from the tabs, or step through with the cloud arrows -->
   <div class="tabs" role="tablist" aria-label="FAQ categories">
     {categories.map(({ category }, i) => (
@@ -24,7 +24,9 @@ import categories from "../data/faq.json";
   <!-- arrows sit either side of the questions on desktop, underneath on phones -->
   <div class="carousel">
     <button type="button" class="arrow arrow--prev" data-step="-1" aria-label="Previous FAQ category">
-      <Cloud size="sm" as="span">←</Cloud>
+      <Cloud size="sm" as="span">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"></path></svg>
+      </Cloud>
     </button>
 
   {categories.map(({ questions }, i) => (
@@ -36,19 +38,21 @@ import categories from "../data/faq.json";
       hidden={i !== 0}
     >
       {questions.map(({ q, a }) => (
-        <Cloud size="md">
+        <div class="paper">
           <!-- details/summary opens and closes with no JS, and works with the keyboard -->
           <details>
             <summary>{q}</summary>
             <p>{a}</p>
           </details>
-        </Cloud>
+        </div>
       ))}
     </div>
   ))}
 
     <button type="button" class="arrow arrow--next" data-step="1" aria-label="Next FAQ category">
-      <Cloud size="sm" as="span">→</Cloud>
+      <Cloud size="sm" as="span">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"></path></svg>
+      </Cloud>
     </button>
   </div>
 
@@ -74,7 +78,7 @@ import categories from "../data/faq.json";
     font-size: 1.1rem;
     font-weight: 600;
     cursor: pointer;
-    transition: background 0.2s;
+    transition: background 0.2s, color 0.2s;
   }
   [role="tab"][aria-selected="true"] {
     background: var(--cloud);
@@ -91,7 +95,31 @@ import categories from "../data/faq.json";
     display: none; /* display: grid above would otherwise override hidden */
   }
 
+  /* a sheet of graph paper with its top right corner folded over */
+  .paper {
+    --fold: 1.5rem;
+    --line: rgb(3 112 215 / 0.08);
+    position: relative;
+    color: var(--text);
+    background:
+      repeating-linear-gradient(var(--line) 0 1px, transparent 1px 1.25rem),
+      repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px 1.25rem),
+      var(--paper);
+    clip-path: polygon(0 0, calc(100% - var(--fold)) 0, 100% var(--fold), 100% 100%, 0 100%);
+  }
+  .paper::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: var(--fold);
+    height: var(--fold);
+    background: var(--cloud-shade); /* the clip above cuts it to a triangle */
+    pointer-events: none;
+  }
+
   summary {
+    padding: 1.25rem 2.25rem 1.25rem 1.5rem; /* on the question, not the paper, so the whole card is clickable */
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -101,6 +129,7 @@ import categories from "../data/faq.json";
     font-family: var(--font-heading);
     font-size: 1.15rem;
     font-weight: 700;
+    transition: color 0.2s;
   }
   summary::-webkit-details-marker {
     display: none; /* Safari's triangle */
@@ -117,8 +146,14 @@ import categories from "../data/faq.json";
     rotate: 45deg;
   }
 
+  summary:focus-visible {
+    outline-color: var(--text-hover);
+    outline-offset: -6px; /* the paper's cut corner would clip a ring drawn outside it */
+    box-shadow: none;
+  }
+
   details p {
-    margin-top: var(--space-s);
+    padding: 0 2.25rem 1.5rem 1.5rem;
     line-height: 1.5;
   }
 
@@ -148,14 +183,37 @@ import categories from "../data/faq.json";
   }
   .arrow :global(.cloud) {
     width: 6rem;
-    font-family: var(--font-heading);
-    font-size: 1.75rem;
-    font-weight: 700;
+    aspect-ratio: 1.6; /* puffier than the usual cloud, so it reads as a button */
+    padding: 0;
     filter: drop-shadow(0 4px 4px rgb(11 42 91 / 0.18));
+  }
+  /* drawn, not typed: the heading font has no arrows, so a typed one falls back to a thin font */
+  .arrow svg {
+    width: 1.75rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.2s;
   }
   .arrow:hover,
   .arrow:focus-visible {
     translate: 0 -3px;
+  }
+
+  /* hover colours, only with a real pointer: on touch screens they'd stick after a tap */
+  @media (hover: hover) {
+    [role="tab"]:hover:not([aria-selected="true"]) {
+      background: var(--cloud-shade); /* a step towards the selected look */
+      color: var(--text);
+    }
+    summary:hover {
+      color: var(--text-hover);
+    }
+    .arrow:hover svg {
+      stroke: var(--text-hover);
+    }
   }
 
   @media (max-width: 767px) {
@@ -178,9 +236,11 @@ import categories from "../data/faq.json";
   }
 
   @media (prefers-reduced-motion: reduce) {
+    summary,
     summary::after,
     [role="tab"],
-    .arrow {
+    .arrow,
+    .arrow svg {
       transition: none;
     }
   }

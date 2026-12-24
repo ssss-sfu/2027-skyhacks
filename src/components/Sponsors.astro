@@ -24,6 +24,7 @@ const groups = [
   id="sponsors"
   title="A Big Thank You to our"
   cloud="Sponsors"
+  shape={3}
 >
   {groups.map(({ tier, heading }) => {
     const list = sponsors.filter((s) => s.tier === tier);
@@ -50,6 +51,8 @@ const groups = [
                         <span class="name">{sponsor.name}</span>
                       )}
                     </Cloud>
+                    <!-- many club logos are only a symbol, so hovering shows the name (screen readers get it from the logo's alt) -->
+                    {tier === "collab" && logo && <span class="label" aria-hidden="true">{sponsor.name}</span>}
                   </Tag>
                 </li>
               );
@@ -97,6 +100,7 @@ const groups = [
     animation-delay: var(--delay);
   }
   .sponsor {
+    position: relative;
     display: block;
     text-decoration: none;
     transition: scale 0.2s;
@@ -121,6 +125,32 @@ const groups = [
     font-family: var(--font-heading);
     font-weight: 700;
     font-size: calc(var(--w) * 0.08);
+  }
+
+  /* a gold tag; it overlaps the cloud's bottom edge, so nothing moves */
+  .label {
+    position: absolute;
+    bottom: -0.5rem;
+    left: 50%;
+    translate: -50% 4px;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    background: var(--sun);
+    color: var(--text);
+    font-family: var(--font-heading);
+    font-size: 0.8rem;
+    font-weight: 700;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      opacity 0.2s,
+      translate 0.2s;
+  }
+  .sponsor:hover .label,
+  .sponsor:focus-visible .label {
+    opacity: 1;
+    translate: -50% 0;
   }
 
   .ask {
@@ -154,7 +184,8 @@ const groups = [
     .tier li {
       animation: none;
     }
-    .sponsor {
+    .sponsor,
+    .label {
       transition: none;
     }
   }

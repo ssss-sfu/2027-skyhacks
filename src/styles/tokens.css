@@ -8,7 +8,10 @@
   --cloud: #e9fee5;
   --cloud-shade: #b2f4e7;
 
+  --paper: #fffef8; /* FAQ sheets and team name labels */
+
   --text: #0b2a5b; /* dark navy, for text on clouds */
+  --text-hover: #0658ac; /* hovered text and icons on clouds and paper; dark enough to stay readable on the aqua */
   --sky-text-shadow: 0 2px 8px rgb(11 42 91 / 0.35); /* keeps white text readable on the lighter blue */
   --text-on-sky: #ffffff; /* only on the deep blue at the top */
   --sun: #f5c451;
@@ -25,6 +28,7 @@
   --radius: 1rem;
   --nav-height: 5rem;
   --max-width: 1100px;
+  --wide-width: min(1200px, 100vw - 2 * var(--space-l)); /* About and Past share this, so their left edges line up */
 }
 
 /* big screens get a bigger nav (Nav.astro sizes the logo and clouds to match) */
