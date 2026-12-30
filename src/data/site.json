@@ -1,6 +1,6 @@
 {
   "teaser": {
-    "on": true,
+    "on": false,
     "headline": "SystemsHacks 2027"
   },
   "name": "SkyHacks 2027",
@@ -38,8 +38,9 @@
     "comingSoon": "More info coming soon..."
   },
   "cta": {
-    "label": "Stay Tuned...",
-    "href": "https://discord.com/invite/whdfmJbVF7"
+    "label": "Apply",
+    "href": "https://luma.com/h87gpuv6",
+    "lumaEventId": "evt-KFIiyXlwswxNFKf"
   },
   "email": "ssss-exec@sfu.ca",
   "sponsorEmail": "ssss-sponsorship@sfu.ca",

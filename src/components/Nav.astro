@@ -4,6 +4,7 @@ import logo from "../assets/brand/logo.png";
 import button1 from "../assets/clouds/cloud-button-1.png";
 import button2 from "../assets/clouds/cloud-button-2.png";
 import site from "../data/site.json";
+import { apply } from "../data/apply";
 
 // links alternate between the two button clouds so the row doesn't look stamped
 // keeps the cloud's real width:height so it never gets squashed
@@ -31,7 +32,7 @@ const home = { href: "#top", label: "Home", bg: b2 };
   <nav aria-label="Main">
     <ul id="nav-menu" class="links">
       <li class="phone-only menu-cta">
-        <a href={site.cta.href} class="sun" data-umami-event={site.cta.label}>
+        <a class="sun" {...apply}>
           {site.cta.label}
         </a>
       </li>
@@ -49,7 +50,7 @@ const home = { href: "#top", label: "Home", bg: b2 };
   </nav>
 
   <!-- Apply button -->
-  <a href={site.cta.href} class="sun sun--bar" data-umami-event={site.cta.label}>
+  <a class="sun sun--bar" {...apply}>
     <span>{site.cta.label}</span>
   </a>
 

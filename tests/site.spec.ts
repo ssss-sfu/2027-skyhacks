@@ -149,6 +149,16 @@ test('hero shows the date, place and call to action', async ({ page }) => {
   await expect(hero.getByRole('link', { name: site.cta.label })).toHaveAttribute('href', site.cta.href);
 });
 
+test('every Apply button opens the Luma popup, or a new tab if Luma is blocked', async ({ page }) => {
+  const buttons = page.locator(`a[data-luma-event-id="${site.cta.lumaEventId}"]`);
+  await expect(buttons).toHaveCount(3); // hero, nav bar, phone menu
+  for (const button of await buttons.all()) {
+    await expect(button).toHaveAttribute('href', site.cta.href);
+    await expect(button).toHaveAttribute('target', '_blank'); // or Umami's click tracking closes the popup
+  }
+  await expect(page.locator('script#luma-checkout')).toHaveCount(1);
+});
+
 test('every image has alt text', async ({ page }) => {
   // decorative images use alt="" on purpose; a missing alt is the bug
   await expect(page.locator('img:not([alt])')).toHaveCount(0);

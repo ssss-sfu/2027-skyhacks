@@ -3,6 +3,7 @@ import { Image, Picture } from "astro:assets";
 import logo from "../assets/brand/logo.png";
 import bigCloud from "../assets/clouds/cloud-large-1.png";
 import site from "../data/site.json";
+import { apply } from "../data/apply";
 
 // teaser: the event name, logo and theme stay hidden until the full reveal
 const { teaser = false } = Astro.props;
@@ -46,7 +47,7 @@ const { teaser = false } = Astro.props;
     {!teaser && <p class="presents">{site.presents}</p>}
   </div>
 
-  <a href={site.cta.href} class="sun sun--big" data-umami-event={site.cta.label}>
+  <a class="sun sun--big" {...apply}>
     {site.cta.label}
   </a>
 
