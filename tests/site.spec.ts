@@ -253,12 +253,19 @@ test('past hackathon arrows step through the years on phones, and wrap around', 
   test.skip(!isMobile, 'phone only; desktop shows every year at once');
   const section = page.locator('#past');
   const year = (i: number) => section.getByRole('heading', { name: `${past[i].name} ${past[i].year}`, exact: true });
+  // sideways only: on short phones the title can sit below the fold, under the video
+  const expectShown = (i: number) =>
+    expect(async () => {
+      const box = (await year(i).boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(page.viewportSize()!.width);
+    }).toPass({ timeout: 5000 });
   await section.scrollIntoViewIfNeeded();
   await section.getByRole('button', { name: 'Next hackathon' }).click();
-  await expect(year(1)).toBeInViewport({ ratio: 1 });
+  await expectShown(1);
   await section.getByRole('button', { name: 'Previous hackathon' }).click();
   await section.getByRole('button', { name: 'Previous hackathon' }).click();
-  await expect(year(past.length - 1)).toBeInViewport({ ratio: 1 });
+  await expectShown(past.length - 1);
 });
 
 test('past hackathons are all listed, and a video loads only when you press play', async ({ page }) => {
