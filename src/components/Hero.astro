@@ -47,7 +47,7 @@ const { teaser = false } = Astro.props;
     {!teaser && <p class="presents">{site.presents}</p>}
   </div>
 
-  <a class="sun sun--big" {...apply}>
+  <a class="sun sun--big" {...apply} data-umami-event-button="hero">
     {site.cta.label}
   </a>
 

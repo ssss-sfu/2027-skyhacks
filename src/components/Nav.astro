@@ -32,7 +32,7 @@ const home = { href: "#top", label: "Home", bg: b2 };
   <nav aria-label="Main">
     <ul id="nav-menu" class="links">
       <li class="phone-only menu-cta">
-        <a class="sun" {...apply}>
+        <a class="sun" {...apply} data-umami-event-button="phone menu">
           {site.cta.label}
         </a>
       </li>
@@ -50,7 +50,7 @@ const home = { href: "#top", label: "Home", bg: b2 };
   </nav>
 
   <!-- Apply button -->
-  <a class="sun sun--bar" {...apply}>
+  <a class="sun sun--bar" {...apply} data-umami-event-button="nav bar">
     <span>{site.cta.label}</span>
   </a>
 

@@ -64,5 +64,36 @@ const event = {
   <Footer />
   <!-- opens the Apply buttons as a popup (src/data/apply.ts) -->
   <script is:inline id="luma-checkout" src="https://embed.lu.ma/checkout-button.js" defer></script>
+  <!-- Umami events: sections people stop at, and what they click (Apply is counted in src/data/apply.ts) -->
+  <script>
+    const track = (name: string) => (window as any).umami?.track(name.slice(0, 50)); // Umami's name limit; no umami = ad blocker
+
+    // "Saw: faq", once per visit, after 1s in the middle of the screen, so scrolling past doesn't count
+    const timers = new Map<Element, number>();
+    const seen = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          clearTimeout(timers.get(target));
+          if (!isIntersecting) continue;
+          timers.set(target, window.setTimeout(() => {
+            track(`Saw: ${target.id}`);
+            seen.unobserve(target);
+          }, 1000));
+        }
+      },
+      { rootMargin: "-50% 0px -49% 0px" },
+    );
+    document.querySelectorAll("main section[id]:not(#top)").forEach((s) => seen.observe(s));
+
+    // "Click: Instagram", "FAQ: What is a hackathon?"; the phone menu button is skipped, its links count instead
+    document.addEventListener("click", (e) => {
+      const el = (e.target as Element).closest("a, button, summary");
+      if (!el || el.matches("[data-umami-event], .menu-toggle")) return;
+      const label = el.getAttribute("aria-label") || el.textContent?.trim() || el.querySelector("img")?.alt;
+      if (!label) return; // Luma's own close button
+      if (!el.matches("summary")) track(`Click: ${label}`);
+      else if (!el.closest("details")!.open) track(`FAQ: ${label}`); // opening it, not closing
+    });
+  </script>
 </Layout>
 )}

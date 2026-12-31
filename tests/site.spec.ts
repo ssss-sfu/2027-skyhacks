@@ -159,6 +159,23 @@ test('every Apply button opens the Luma popup, or a new tab if Luma is blocked',
   await expect(page.locator('script#luma-checkout')).toHaveCount(1);
 });
 
+test('Umami gets the sections people stop at and what they click', async ({ page }) => {
+  // stand-in for Umami, which ignores localhost
+  await page.evaluate(() => {
+    (window as any).events = [];
+    (window as any).umami = { track: (name) => (window as any).events.push(name) };
+  });
+  const events = () => page.evaluate(() => (window as any).events);
+  const question = page.locator('#faq summary').first();
+  await question.click(); // open: counted
+  await question.click(); // close: not counted
+  await expect.poll(events).toContain('Saw: faq');
+  await page.locator('.play').first().click();
+  const all = await events();
+  expect(all.filter((e) => e.startsWith('FAQ: '))).toEqual([`FAQ: ${faqs[0].questions[0].q}`]);
+  expect(all.filter((e) => e.startsWith('Click: Play the'))).toHaveLength(1);
+});
+
 test('every image has alt text', async ({ page }) => {
   // decorative images use alt="" on purpose; a missing alt is the bug
   await expect(page.locator('img:not([alt])')).toHaveCount(0);
